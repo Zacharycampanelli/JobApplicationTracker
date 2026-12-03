@@ -44,7 +44,7 @@ const Input = ({
     "w-full rounded-control bg-surface-container-low px-3 " +
     "text-on-surface placeholder:text-on-surface-variant " +
     "outline-none transition-colors duration-150 " +
-    "focus:ring-2 focus:ring-primary/30 " +
+    "focus:ring-2 focus:ring-focus " +
     "disabled:cursor-not-allowed disabled:opacity-50";
   const classes = twMerge(
     baseInputStyles,
@@ -74,7 +74,7 @@ const Input = ({
           enabled:hover:text-on-surface
           focus-visible:outline-none
           focus-visible:ring-2
-          focus-visible:ring-primary
+          focus-visible:ring-focus
           disabled:cursor-not-allowed
           disabled:opacity-50"
         aria-label={showPassword ? "Hide password" : "Show password"}

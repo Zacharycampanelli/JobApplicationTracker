@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { useNavigate, type To } from "react-router";
 
 import Button from "./Button";
@@ -31,8 +31,20 @@ const Modal = ({
 }: ModalProps) => {
   const navigate = useNavigate();
   const titleId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (isOpen) {
+      dialog.showModal();
+    } else {
+      dialog.close();
+    }
+
+  }, [isOpen]);
+
 
   const handleClose = () => {
     if (closeAction) {
@@ -43,13 +55,18 @@ const Modal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 px-4"
-    onKeyDown={(event) => {
-      if (event.key === 'Escape') {
-        handleClose();
-      }
-    }}>
-      <Card role="dialog" aria-modal="true" aria-labelledby={titleId} className={`flex flex-col max-h-[90dvh] overflow-hidden w-full bg-surface-container-lowest ${width ? width : "max-w-md"} ${height ? height : ""}`}>
+    <dialog
+    ref={dialogRef}
+    aria-labelledby={titleId}
+    onCancel={(event) => {
+      event.preventDefault();
+      handleClose();
+    }}
+      className={`m-auto max-h-[90dvh] w-[calc(100%-2rem)] border-0 bg-transparent p-0 backdrop:bg-on-surface/40 ${width || "max-w-md"}`}
+>
+      <Card
+        className={`flex flex-col max-h-[90dvh] overflow-hidden w-full bg-surface-container-lowest ${width ? width : "max-w-md"} ${height ? height : ""}`}
+      >
         <div className="mb-6 flex items-start justify-between gap-4 shrink-0">
           <h2
             className={`min-w-0 flex-1 wrap-anywhere text-card-title ${titleClassName || "text-on-surface"}`}
@@ -58,7 +75,6 @@ const Modal = ({
             {title}
           </h2>
           <Button
-            autoFocus
             type="button"
             variant="ghost"
             size="sm"
@@ -69,17 +85,15 @@ const Modal = ({
             <span aria-hidden="true">×</span>
           </Button>
         </div>
-        <div className="min-h-0 flex-1 overflow-auto text-body-md text-on-surface-secondary ">{children}</div>
+        <div className="min-h-0 flex-1 overflow-auto text-body-md text-on-surface-secondary ">
+          {isOpen ? children : null}
+        </div>
 
         <div className="mt-6 flex justify-end gap-3 shrink-0">
-          {footer ?? (
-            <Button onClick={handleClose}>
-              {closeText}
-            </Button>
-          )}
+          {footer ?? <Button onClick={handleClose}>{closeText}</Button>}
         </div>
       </Card>
-    </div>
+    </dialog>
   );
 };
 

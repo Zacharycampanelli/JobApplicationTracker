@@ -55,6 +55,8 @@ const SourceBreakdownChart = ({
     }
   };
 
+  const sourceSummary  = data.map((item) => `${item.label}: ${item.value}`).join(". ")
+
   return (
     <Card className={`min-w-0 ${className ?? ""}`}>
       <h3 className="mb-8 text-center text-card-title text-on-surface">
@@ -69,6 +71,7 @@ const SourceBreakdownChart = ({
           data={chartData}
           options={options}
           className="relative h-56 w-full min-w-0 max-w-full"
+          ariaLabel={`Source breakdown. Application counts: ${sourceSummary}.`}
         />
       )}
     </Card>

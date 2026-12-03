@@ -5,16 +5,18 @@ type VerticalBarChartProps = {
   data: ChartData<"bar">;
   options?: ChartOptions<"bar">;
   className?: string;
+  ariaLabel?: string;
 };
 
 const VerticalBarChart = ({
   data,
   options,
-  className
+  className,
+  ariaLabel
 }: VerticalBarChartProps) => {
   return (
     <div className={className}>
-      <Bar data={data} options={{
+      <Bar aria-label={ariaLabel} data={data} options={{
         responsive: true,
         maintainAspectRatio: false,
         ...options}} />

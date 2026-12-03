@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import Calendar from "../../../assets/images/calendar.svg?react";
 import SearchIcon from "../../../assets/images/search.svg?react";
@@ -44,6 +44,8 @@ const ApplicationsToolbar = ({
 }: ApplicationsToolbarProps) => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isSortOpen, setIsSortOpen] = useState(false);
+  const filterButtonRef = useRef<HTMLButtonElement>(null);
+  const sortButtonRef = useRef<HTMLButtonElement>(null);
 
   const handleModeChange = (newMode: ViewMode) => {
     setMode(newMode);
@@ -54,6 +56,12 @@ const ApplicationsToolbar = ({
       className="flex flex-col gap-3 md:items-center md:justify-between xl:flex-row"
       onKeyDown={(event) => {
         if (event.key === "Escape") {
+          if (isFilterOpen) {
+            filterButtonRef.current?.focus();
+          } else if (isSortOpen) {
+            sortButtonRef.current?.focus();
+          }
+
           setIsFilterOpen(false);
           setIsSortOpen(false);
         }
@@ -72,6 +80,7 @@ const ApplicationsToolbar = ({
           placeholder="Search by company or role..."
           onChange={(e) => setSearchQuery(e.target.value)}
           startIcon={<SearchIcon />}
+          aria-label="Search applications by company or role"
         />
       </div>
       <div className="flex items-center md:justify-between gap-3 md:w-full">
@@ -81,6 +90,7 @@ const ApplicationsToolbar = ({
               <Button
                 type="button"
                 variant="secondary"
+                ref={filterButtonRef}
                 aria-expanded={isFilterOpen}
                 aria-controls="status-filter-options"
                 onClick={() => {
@@ -110,6 +120,7 @@ const ApplicationsToolbar = ({
                       onClick={() => {
                         setSelectedFilter(filter);
                         setIsFilterOpen(false);
+                        filterButtonRef.current?.focus();
                       }}
                       className={
                         selectedFilter === filter
@@ -128,6 +139,7 @@ const ApplicationsToolbar = ({
             <Button
               type="button"
               variant="secondary"
+              ref={sortButtonRef}
               aria-expanded={isSortOpen}
               aria-controls="sort-options"
               onClick={() => {
@@ -155,6 +167,7 @@ const ApplicationsToolbar = ({
                     onClick={() => {
                       setSortBy(method);
                       setIsSortOpen(false);
+                      sortButtonRef.current?.focus();
                     }}
                     className={
                       sortBy === method

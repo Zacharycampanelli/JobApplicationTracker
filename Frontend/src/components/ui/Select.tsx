@@ -35,7 +35,7 @@ const Select = ({
     "w-full appearance-none rounded-control bg-surface-container-low px-3 pr-10 " +
     "text-on-surface outline-none " +
     "transition-colors duration-150 " +
-    "focus:ring-2 focus:ring-primary/30 " +
+    "focus:ring-2 focus:ring-focus " +
     "disabled:cursor-not-allowed disabled:opacity-50";
   const classes = twMerge(
     baseSelectStyles,

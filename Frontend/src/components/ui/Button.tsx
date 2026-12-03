@@ -11,7 +11,7 @@ const variantStyles = {
     "bg-surface-container-high text-on-surface enabled:hover:bg-surface-container-lowest",
   ghost: "text-on-surface-variant enabled:hover:bg-surface-container-high",
   danger:
-    "bg-error-container text-[#3b0907] enabled:hover:bg-error enabled:hover:text-white"
+    "bg-error-container text-on-error-container enabled:hover:bg-error enabled:hover:text-on-error"
 };
 
 const sizeStyles = {
@@ -44,7 +44,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const classes = twMerge(
       "inline-flex items-center justify-center gap-2 hover:cursor-pointer",
       "transition-[color,background-color,opacity] duration-150",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
       "disabled:opacity-50 disabled:cursor-not-allowed",
       sizeStyles[size],
       variantStyles[variant],

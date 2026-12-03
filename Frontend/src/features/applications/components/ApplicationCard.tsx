@@ -35,7 +35,7 @@ const ApplicationCard = ({
      hover:bg-surface-container-high
      hover:shadow-raised
      focus-within:ring-2
-     focus-within:ring-primary
+     focus-within:ring-focus
      focus-within:ring-offset-2
      focus-within:ring-offset-surface
      "
@@ -70,7 +70,7 @@ const ApplicationCard = ({
           )}
         </div>
       </div>
-      <div className="border-t border-outline-variant pt-3">
+      <div className="mt-auto border-t border-outline-variant pt-3">
         <div className="flex justify-between items-center">
           {app.appliedAt && (
             <p className="text-label-md uppercase text-on-surface-variant">
@@ -82,13 +82,13 @@ const ApplicationCard = ({
             variant="ghost"
             onClick={() => navigate(`/applications/edit/${app.publicId}`)}
             aria-label={`Edit ${app.company} application`}
-            className="
-  shrink-0
-  group-hover:bg-surface-container-lowest
-  group-hover:text-on-surface
-  enabled:hover:bg-surface-container-lowest
-  enabled:hover:text-on-surface
-"
+            className=" 
+              shrink-0
+              group-hover:bg-surface-container-lowest
+              group-hover:text-on-surface
+              enabled:hover:bg-surface-container-lowest
+              enabled:hover:text-on-surface
+            "
           >
             <RightArrow width={18} height={18} />
           </Button>

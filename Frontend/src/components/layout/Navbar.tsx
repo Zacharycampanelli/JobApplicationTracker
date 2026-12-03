@@ -27,18 +27,18 @@ const navItems = [
 ];
 
 const baseLinkClasses =
-  "flex items-center justify-center rounded-card" +
-  "text-nav-label uppercase" +
-  "transition-colors duration-150" +
-  "focus-visible:outline-2 focus-visible:outline-offset-2" +
-  "focus-visible:outline-primary";
+  "flex items-center justify-center rounded-card " +
+  "text-nav-label uppercase " +
+  "transition-colors duration-150 " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 " +
+  "focus-visible:outline-focus";
 
 const desktopBaseLinkClasses =
   "flex items-center rounded-card px-4 py-3 text-left " +
   "text-nav-label uppercase " +
   "transition-colors duration-150 " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 " +
-  "focus-visible:outline-primary";
+  "focus-visible:outline-focus";
 
 const Navbar = () => {
   const { logout } = useAuthContext();
@@ -57,8 +57,8 @@ const Navbar = () => {
                   baseLinkClasses,
                   "min-h-12 px-1 py-1 gap-1 text-center flex flex-col rounded-card",
                   isActive
-                    ? "bg-primary text-white focus-visible:outline-surface-bright"
-                    : "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-primary"
+                    ? "bg-primary text-white focus-visible:outline-focus"
+                    : "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-focus"
                 ].join(" ")
               }
             >
@@ -96,8 +96,8 @@ const Navbar = () => {
                 [
                   desktopBaseLinkClasses,
                   isActive
-                    ? "bg-primary text-white focus-visible:outline-surface-bright"
-                    : "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-primary"
+                    ? "bg-primary text-white focus-visible:outline-focus"
+                    : "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-focus"
                 ].join(" ")
               }
             >

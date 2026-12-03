@@ -65,6 +65,9 @@ const PipelineDistribution = ({
   };
 
   const totalApplications = data.reduce((total, item) => total + item.value, 0);
+  const pipelineSummary = data
+    .map((item) => `${item.label}: ${item.value}`)
+    .join(". ");
 
   return (
     <Card className={`min-w-0 ${className ?? ""}`}>
@@ -77,6 +80,7 @@ const PipelineDistribution = ({
         </p>
       ) : isTabletUp ? (
         <HorizontalBarChart
+          ariaLabel={`Pipeline distribution. Application counts: ${pipelineSummary}.`}
           data={chartData as ChartData<"bar">}
           options={barOptions}
         />
@@ -84,6 +88,7 @@ const PipelineDistribution = ({
         <div className="mx-auto flex w-full flex-col items-center">
           <div className="relative h-56 w-full min-w-0 max-w-full">
             <DonutChart
+              ariaLabel={`Pipeline distribution. Application counts: ${pipelineSummary}.`}
               data={chartData as ChartData<"doughnut">}
               options={donutOptions}
               className="w-full h-56"

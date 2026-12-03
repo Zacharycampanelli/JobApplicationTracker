@@ -6,6 +6,7 @@ type ToggleProps = {
   label?: string;
   description?: string;
   secondLabel?: string;
+  ariaLabel?: string;
 };
 
 const Toggle = ({
@@ -15,7 +16,8 @@ const Toggle = ({
   disabled,
   label,
   description,
-  secondLabel
+  secondLabel,
+  ariaLabel
 }: ToggleProps) => {
   return (
     <div className="flex items-center justify-between gap-4">
@@ -40,7 +42,7 @@ const Toggle = ({
         role="switch"
         aria-checked={checked}
         aria-label={
-          secondLabel ? `${label ?? 'First option'} / ${secondLabel}` : label ?? "Toggle setting"
+          ariaLabel ?? (secondLabel ? `${label ?? 'First option'} / ${secondLabel}` : label ?? "Toggle setting")
         }
         disabled={disabled}
         onClick={() => onChange(!checked)}
@@ -49,7 +51,7 @@ const Toggle = ({
           transition-colors duration-150
           focus-visible:outline-none
           focus-visible:ring-2
-          focus-visible:ring-primary
+          focus-visible:ring-focus
           focus-visible:ring-offset-2
           focus-visible:ring-offset-surface
           disabled:cursor-not-allowed

@@ -5,15 +5,19 @@ type HorizontalBarChartProps = {
   data: ChartData<"bar">;
   options?: ChartOptions<"bar">;
   className?: string;
+  ariaLabel?: string;
 };
+
 const HorizontalBarChart = ({
   data,
   options,
-  className
+  className,
+  ariaLabel
 }: HorizontalBarChartProps) => {
   return (
     <div className={className}>
       <Bar
+        aria-label={ariaLabel}
         data={data}
         options={{
           responsive: true,

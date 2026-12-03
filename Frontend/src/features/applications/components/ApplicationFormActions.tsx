@@ -15,9 +15,7 @@ const ApplicationFormActions = ({
   const isTabletUp = useBreakpoint("md");
   const isMobile = !isTabletUp;
 
-  return (
-    <div className="flex flex-col w-full justify-between md:flex-row-reverse md:justify-end md:items-center gap-2 lg:gap-3 mt-4 md:leading-6">
-      <Button
+  const submitButton = (<Button
         type="submit"
         size={isMobile ? "lg" : "md"}
         disabled={isSubmitting}
@@ -28,8 +26,9 @@ const ApplicationFormActions = ({
           : newOrEdit === "new"
             ? "Add Application"
             : "Update Application"}
-      </Button>
-      <Button
+      </Button>);
+
+      const cancelButton = (<Button
         type="button"
         size={isMobile ? "lg" : "md"}
         variant="secondary"
@@ -37,7 +36,22 @@ const ApplicationFormActions = ({
         className="w-full px-2 py-6 lg:px-4"
       >
         Cancel
-      </Button>
+      </Button>);
+
+  return (
+    <div className="flex flex-col w-full justify-between md:flex-row md:justify-end md:items-center gap-2 lg:gap-3 mt-4 md:leading-6">
+      {isMobile ? (
+        <>
+        {submitButton}
+        {cancelButton}
+        </>
+      ) : (
+        <>
+        {cancelButton}
+        {submitButton}
+        </>
+      )}
+     
     </div>
   );
 };

@@ -22,8 +22,11 @@
 
   /* Utility */
   --color-outline-variant: #a9b4b9;
+  --color-focus: #4c56af;
   --color-error: #9f403d;
+  --color-on-error: #ffffff;
   --color-error-container: #fe8983;
+  --color-on-error-container: #3b0907;
   --color-success: #186d54;
   --color-success-container: #d1fae5;
   --color-danger: #ef4619;
@@ -121,8 +124,15 @@
   --color-on-surface-variant: #b1b8ca;
   --color-on-surface-secondary: #bfc5d4;
 
+  /* Errors */
+  --color-error: #ffb4ab;
+  --color-on-error: #3b0907;
+  --color-error-container: #5b1f22;
+  --color-on-error-container: #ffdad6;
+
   /* Borders */
   --color-outline-variant: #697386;
+  --color-focus: #b8bfff;
 
   --color-navigation: #0e1017;
   --color-link: #b8bfff;
@@ -238,7 +248,7 @@
 }
 
 .status-rejected {
-  color: var(--color-error);
+  color: var(--color-on-error-container);
   background-color: var(--color-error-container);
 }
 

@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import z from "zod";
@@ -60,6 +60,8 @@ const Profile = () => {
   const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
   const [inEditMode, setInEditMode] = useState(false);
   const [isAvatarUploading, setIsAvatarUploading] = useState(false);
+  const editButtonRef = useRef<HTMLButtonElement>(null);
+  const restoreEditFocusRef = useRef(false);
 
   const isTabletUp = useBreakpoint("md");
   const isMobile = !isTabletUp;
@@ -99,6 +101,13 @@ const Profile = () => {
       resumeId: undefined
     });
   }, [user, reset]);
+
+  useEffect(() => {
+    if (!inEditMode && restoreEditFocusRef.current) {
+      editButtonRef.current?.focus();
+      restoreEditFocusRef.current = false;
+    }
+  }, [inEditMode]);
 
   const handleResumesChanged = async () => {
     await loadResumes();
@@ -171,6 +180,7 @@ const Profile = () => {
       website: user?.profile?.website ?? "",
       linkedin: user?.profile?.linkedin ?? ""
     });
+    restoreEditFocusRef.current = true;
     setInEditMode(false);
     setIsCancelModalOpen(false);
   };
@@ -239,6 +249,7 @@ const Profile = () => {
               type="button"
               variant={inEditMode ? "primary" : "secondary"}
               onClick={toggleEditMode}
+              ref={editButtonRef}
               className="shrink-0"
             >
               {inEditMode ? "Cancel" : "Edit"}
@@ -285,7 +296,7 @@ const Profile = () => {
                       transition-colors duration-150
                       hover:bg-surface-container-high
                       peer-focus-visible:ring-2
-                      peer-focus-visible:ring-primary
+                      peer-focus-visible:ring-focus
                       peer-focus-visible:ring-offset-2
                       peer-focus-visible:ring-offset-surface
                       peer-disabled:cursor-not-allowed

@@ -5,11 +5,12 @@ type DoughnutChartProps = {
   data: ChartData<"doughnut">;
   options?: ChartOptions<"doughnut">;
   className?: string;
+  ariaLabel?: string;
 };
-const DoughnutChart = ({ data, options, className }: DoughnutChartProps) => {
+const DoughnutChart = ({ data, options, className, ariaLabel }: DoughnutChartProps) => {
   return (
     <div className={className}>
-      <Doughnut data={data} options={
+      <Doughnut aria-label={ariaLabel} data={data} options={
         {
           responsive: true,
           maintainAspectRatio: false,

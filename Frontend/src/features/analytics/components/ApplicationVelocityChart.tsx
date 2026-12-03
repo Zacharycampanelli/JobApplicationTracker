@@ -54,6 +54,10 @@ export const ApplicationVelocityChart = ({
     }
   };
 
+  const velocitySummary = data
+    .map((item) => `${item.label}: ${item.value}`)
+    .join(". ");
+
   return (
     <Card className={`min-w-0 ${className ?? ""}`}>
       <h3 className="text-card-title text-on-surface mb-4 text-center xl:text-left">
@@ -61,6 +65,7 @@ export const ApplicationVelocityChart = ({
       </h3>
       {hasVelocityData ? (
         <VerticalBarChart
+          ariaLabel={`Application velocity. Weekly application counts: ${velocitySummary}.`}
           data={chartData}
           options={options}
           className="relative h-56 w-full min-w-0 max-w-full"

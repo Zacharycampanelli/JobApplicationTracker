@@ -10,6 +10,10 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   import.meta.url
 ).toString();
 
+const pdfOptions = {
+  withCredentials: true
+};
+
 type ResumePreviewProps = {
   resumeId: number;
 };
@@ -33,23 +37,24 @@ const ResumePreview = ({ resumeId }: ResumePreviewProps) => {
 
   return (
     <div ref={containerRef} className="w-full min-w-0">
-    <Document
-      file={`${API_URL}/api/resumes/${resumeId}/preview`}
-      suspense={false}
-      loading={<p>Loading résumé…</p>}
-      error={<p>Unable to load résumé.</p>}
-      onLoadSuccess={({numPages}) => setNumPages(numPages)}
-    >
-     {pageWidth > 0 &&
-  Array.from({ length: numPages }, (_, index) => (
-    <Page
-      key={index + 1}
-      pageNumber={index + 1}
-      width={pageWidth}
-      className="mb-4"
-    />
-  ))}
-    </Document>
+      <Document
+        file={`${API_URL}/api/resumes/${resumeId}/preview`}
+        options={pdfOptions}
+        suspense={false}
+        loading={<p>Loading résumé…</p>}
+        error={<p>Unable to load résumé.</p>}
+        onLoadSuccess={({ numPages }) => setNumPages(numPages)}
+      >
+        {pageWidth > 0 &&
+          Array.from({ length: numPages }, (_, index) => (
+            <Page
+              key={index + 1}
+              pageNumber={index + 1}
+              width={pageWidth}
+              className="mb-4"
+            />
+          ))}
+      </Document>
     </div>
   );
 };

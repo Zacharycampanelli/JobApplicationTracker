@@ -71,7 +71,7 @@ const ResumeManager = ({
           hover:text-primary
         "
       >
-        <Add />
+        <Add aria-hidden="true" className="fill-current" />
 
         <span className="max-w-36 text-center">Upload New Asset Version</span>
       </Button>

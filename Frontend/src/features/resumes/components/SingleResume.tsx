@@ -63,9 +63,9 @@ const SingleResume = ({
         "bg-surface-container-lowest px-4 py-4 text-left shadow-menu",
         "transition-[background-color,box-shadow] duration-150",
         "hover:bg-surface-container-high hover:shadow-raised",
-        "focus-within:ring-2 focus-within:ring-primary",
+        "focus-within:ring-2 focus-within:ring-focus",
         "focus-within:ring-offset-2 focus-within:ring-offset-surface-container",
-        selected && "ring-2 ring-primary"
+        selected && "ring-2 ring-focus"
       )}
     >
       <button
@@ -78,7 +78,7 @@ const SingleResume = ({
           transition-colors duration-150
           focus-visible:outline-none
           focus-visible:ring-2
-          focus-visible:ring-primary
+          focus-visible:ring-focus
         "
       >
         <span className="shrink-0 text-primary">
@@ -93,26 +93,7 @@ const SingleResume = ({
           </span>
         </span>
       </button>
-      <div className="flex shrink-0 flex-col-reverse">
-        <a
-          href={`${API_URL}/api/resumes/${resume.id}/download`}
-          aria-label={`Download ${resume.name}`}
-          className="flex size-9 shrink-0 items-center justify-center rounded-control text-primary hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        >
-          <DownloadIcon aria-hidden="true" />
-        </a>
-        {resume.mimeType === "application/pdf" && (
-
-        <Button
-          type="button"
-          variant="ghost"
-          onClick={() => setIsModalOpen(true)}
-          aria-label={`Preview ${resume.name}`}
-          className="flex p-0 size-9 shrink-0 items-center justify-center rounded-control text-primary hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        >
-          <PreviewIcon aria-hidden="true" className="size-5 shrink-0" />
-        </Button>
-        )}
+      <div className="flex shrink-0 flex-col">
         {deletable && (
           <button
             onClick={handleDelete}
@@ -131,6 +112,25 @@ const SingleResume = ({
             <span aria-hidden="true">×</span>
           </button>
         )}
+        {resume.mimeType === "application/pdf" && (
+
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={() => setIsModalOpen(true)}
+          aria-label={`Preview ${resume.name}`}
+          className="flex p-0 size-9 shrink-0 items-center justify-center rounded-control text-link hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+        >
+          <PreviewIcon aria-hidden="true" className="size-5 shrink-0" />
+        </Button>
+        )}
+        <a
+          href={`${API_URL}/api/resumes/${resume.id}/download`}
+          aria-label={`Download ${resume.name}`}
+          className="flex size-9 shrink-0 items-center justify-center rounded-control text-link hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+        >
+          <DownloadIcon aria-hidden="true" />
+        </a>
       </div>
       <Modal
         title={resume.name}

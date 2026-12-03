@@ -15,7 +15,7 @@ const styles = {
   reviewing: "bg-surface-container text-on-surface-variant",
   interviewing: "bg-primary-container text-primary",
   offer: "bg-success-container text-success",
-  rejected: "bg-error-container text-error"
+  rejected: "bg-error-container text-on-error-container"
 };
 
 const labels = {

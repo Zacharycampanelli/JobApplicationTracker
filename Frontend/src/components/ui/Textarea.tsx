@@ -19,7 +19,7 @@ const Textarea = ({
     "text-body-md text-on-surface " +
     "placeholder:text-on-surface-variant " +
     "outline-none transition-colors duration-150 " +
-    "focus:ring-2 focus:ring-primary/30 " +
+    "focus:ring-2 focus:ring-focus " +
     "disabled:cursor-not-allowed disabled:opacity-50";
 
   return (

@@ -57,6 +57,7 @@ const UserPreferences = () => {
       description: "",
       children: (
         <Toggle
+          ariaLabel="Public profile"
           checked={user?.preferences?.publicProfileEnabled ?? false}
           onChange={(checked) =>
             handlePreferenceChange({
@@ -97,10 +98,10 @@ const UserPreferences = () => {
             { label: "Dark", value: "dark" },
             { label: "System", value: "system" }
           ]}
-          onChange={(event) =>{
+          onChange={(event) => {
             const themePreference = event.target.value;
 
-            if(
+            if (
               themePreference === "light" ||
               themePreference === "dark" ||
               themePreference === "system"
