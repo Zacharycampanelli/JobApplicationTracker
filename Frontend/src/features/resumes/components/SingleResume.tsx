@@ -1,5 +1,5 @@
+import { lazy, Suspense, useState } from "react";
 import type React from "react";
-import { useState } from "react";
 import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
 
@@ -10,10 +10,12 @@ import SelectInput from "../../../assets/images/selectInput.svg?react";
 import SelectedInput from "../../../assets/images/selectedInput.svg?react";
 import Button from "../../../components/ui/Button";
 import Card from "../../../components/ui/Card";
+import LoadingState from "../../../components/shared/LoadingState";
 import Modal from "../../../components/ui/Modal";
 import type { Resume } from "../../../types/types";
 import { deleteResume } from "../resumeApi";
-import ResumePreview from "./ResumePreview";
+
+const ResumePreview = lazy(() => import("./ResumePreview"));
 
 type SingleResumeProps = {
   resume: Resume;
@@ -85,7 +87,10 @@ const SingleResume = ({
           {selected ? <SelectedInput /> : <SelectInput />}
         </span>
         <span className="flex min-w-0 flex-col">
-          <span className="truncate text-body-md font-semibold text-on-surface" title={resume.name}>
+          <span
+            className="truncate text-body-md font-semibold text-on-surface"
+            title={resume.name}
+          >
             {resume.name}
           </span>
           <span className="text-label-md text-on-surface-secondary">
@@ -113,16 +118,15 @@ const SingleResume = ({
           </button>
         )}
         {resume.mimeType === "application/pdf" && (
-
-        <Button
-          type="button"
-          variant="ghost"
-          onClick={() => setIsModalOpen(true)}
-          aria-label={`Preview ${resume.name}`}
-          className="flex p-0 size-9 shrink-0 items-center justify-center rounded-control text-link hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-        >
-          <PreviewIcon aria-hidden="true" className="size-5 shrink-0" />
-        </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => setIsModalOpen(true)}
+            aria-label={`Preview ${resume.name}`}
+            className="flex p-0 size-9 shrink-0 items-center justify-center rounded-control text-link hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          >
+            <PreviewIcon aria-hidden="true" className="size-5 shrink-0" />
+          </Button>
         )}
         <a
           href={`${API_URL}/api/resumes/${resume.id}/download`}
@@ -139,9 +143,11 @@ const SingleResume = ({
         width="max-w-5xl"
         height="h-[90dvh]"
       >
-        <ResumePreview resumeId={resume.id}/>
+        <Suspense fallback={<LoadingState message="Loading PDF viewer…" />}>
+          <ResumePreview resumeId={resume.id} />
+        </Suspense>
       </Modal>
-            </Card>
+    </Card>
   );
 };
 
