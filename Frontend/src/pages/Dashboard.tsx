@@ -121,18 +121,17 @@ const Dashboard = () => {
             </Button>
           </div>
           {isMobile && (
-  <div className="mt-6">
-    <DailyInsight />
-  </div>
-)}
+            <div className="mt-6">
+              <DailyInsight />
+            </div>
+          )}
         </div>
         {isMobile && <RecentActivity />}
         {isMobile && <DashboardResourceLinks />}
         <div className="hidden md:flex md:flex-col md:gap-8 md:w-full xl:flex-row">
-        <div className="w-full xl:w-1/3 xl:shrink-0">
-
-          <RecentApplications />
-        </div>
+          <div className="w-full xl:w-1/3 xl:shrink-0">
+            <RecentApplications />
+          </div>
           <div className="flex min-w-0 flex-1 flex-col gap-4 items-center">
             <DailyInsight />
             <RecentActivity />

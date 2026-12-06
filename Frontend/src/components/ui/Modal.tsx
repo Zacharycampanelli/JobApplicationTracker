@@ -42,9 +42,7 @@ const Modal = ({
     } else {
       dialog.close();
     }
-
   }, [isOpen]);
-
 
   const handleClose = () => {
     if (closeAction) {
@@ -56,14 +54,14 @@ const Modal = ({
 
   return (
     <dialog
-    ref={dialogRef}
-    aria-labelledby={titleId}
-    onCancel={(event) => {
-      event.preventDefault();
-      handleClose();
-    }}
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault();
+        handleClose();
+      }}
       className={`m-auto max-h-[90dvh] w-[calc(100%-2rem)] border-0 bg-transparent p-0 backdrop:bg-on-surface/40 ${width || "max-w-md"}`}
->
+    >
       <Card
         className={`flex flex-col max-h-[90dvh] overflow-hidden w-full bg-surface-container-lowest ${width ? width : "max-w-md"} ${height ? height : ""}`}
       >

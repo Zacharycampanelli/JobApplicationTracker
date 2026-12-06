@@ -87,7 +87,7 @@ const Analytics = () => {
               description={
                 analyticsData.peakActivity.count === 0
                   ? "Add applications to reveal your busiest day."
-                  : `${analyticsData.peakActivity.count} applications submitted on eachs day`
+                  : `${analyticsData.peakActivity.count} applications submitted on each day`
               }
               icon={Calendar}
               className="mt-10"

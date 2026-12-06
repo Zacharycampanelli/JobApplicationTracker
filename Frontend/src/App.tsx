@@ -25,41 +25,41 @@ function App() {
       <AuthProvider>
         <ThemeSync />
         <Suspense fallback={<LoadingState message="Loading page..." />}>
-        <Routes>
-          {/* Main app routes with navbar */}
-          <Route element={<AppWrapper />}>
-            {/* Public routes */}
-            <Route path="/profiles/:id" element={<PublicProfile />} />
+          <Routes>
+            {/* Main app routes with navbar */}
+            <Route element={<AppWrapper />}>
+              {/* Public routes */}
+              <Route path="/profiles/:id" element={<PublicProfile />} />
 
-            {/* Protected routes */}
-            <Route element={<ProtectedRoute />}>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/applications">
-                <Route index element={<Applications />} />
-                <Route path="add" element={<AddApplication />} />
-                <Route path="edit/:id" element={<EditApplication />} />
+              {/* Protected routes */}
+              <Route element={<ProtectedRoute />}>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/applications">
+                  <Route index element={<Applications />} />
+                  <Route path="add" element={<AddApplication />} />
+                  <Route path="edit/:id" element={<EditApplication />} />
+                </Route>
+                <Route path="/analytics" element={<Analytics />} />
+                <Route path="/profile" element={<Profile />} />
               </Route>
-              <Route path="/analytics" element={<Analytics />} />
-              <Route path="/profile" element={<Profile />} />
             </Route>
-          </Route>
-          {/* Auth routes without navbar */}
-          <Route element={<AuthWrapper />}>
-            <Route element={<GuestRoute />}>
-              <Route path="/login" element={<AuthPage mode="login" />} />
-              <Route path="/register" element={<AuthPage mode="signup" />} />
+            {/* Auth routes without navbar */}
+            <Route element={<AuthWrapper />}>
+              <Route element={<GuestRoute />}>
+                <Route path="/login" element={<AuthPage mode="login" />} />
+                <Route path="/register" element={<AuthPage mode="signup" />} />
+              </Route>
+              <Route
+                path="/forgot-password"
+                element={<AuthPage mode="forgot-password" />}
+              />
+              <Route
+                path="/reset-password"
+                element={<AuthPage mode="reset-password" />}
+              />
             </Route>
-            <Route
-              path="/forgot-password"
-              element={<AuthPage mode="forgot-password" />}
-            />
-            <Route
-              path="/reset-password"
-              element={<AuthPage mode="reset-password" />}
-            />
-          </Route>
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </Suspense>
       </AuthProvider>
     </BrowserRouter>
