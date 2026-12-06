@@ -80,3 +80,46 @@ The Phase 3 and Phase 4 items below come from the owner's completed phase checkl
 - Uploads live on the backend filesystem/volume. Database backups alone do not preserve the files; follow the separate backup procedure.
 - The authentication rate limiter uses in-memory state shared across the protected authentication endpoints per IP. State resets on restart and is not shared between backend instances; distributed rate limiting is deferred for the current single-instance setup.
 - Email-provider behavior is mocked in automated tests. Real delivery depends on provider availability/configuration and is checked manually before release.
+
+## Phase 7 verification record — December 6, 2026
+
+The agreed Phase 7 scope is complete: practical accessibility fixes, responsive layout checks, performance improvements, app-wide sharing metadata, a friendly backend 404, and focused cleanup. Existing release templates and historical records above are preserved.
+
+Release revision: `9364fda3f3f1f80723dbc9d788ace26dfb297898`. The owner confirmed successful Vercel and Railway deployment of this revision and the live walkthrough below. Deployment dashboards and commit IDs were not independently retrieved by the assistant.
+
+### Delivered changes
+
+- Native dialogs contain keyboard focus, close with Escape, and restore focus. Core form labels, accessible names, responsive button order, chart descriptions, focus indicators, and identified theme-contrast issues were reviewed and improved.
+- Chrome layout checks at 390, 768, and 1440 CSS pixels found no document-wide horizontal overflow. The tablet dashboard's narrow recent-application column was fixed and rechecked.
+- Routes and the PDF viewer load on demand. Main JavaScript decreased from approximately 1,624 KB to 446 KB; the PDF viewer is a separate approximately 631 KB chunk. Its size warning remains accepted. Background images were reviewed and retained at approximately 100 KB and 156 KB.
+- App title, description, favicon, and a 1200 × 630 sharing image were added. The owner confirmed the deployed image loads; a LinkedIn Post Inspector screenshot showed the expected image and title.
+- Unmatched backend requests receive a friendly JSON 404 response. Approved formatting cleanup and the Analytics wording correction were verified.
+
+### Automated checks — owner-provided terminal results
+
+- [x] Frontend and backend lint passed.
+- [x] Frontend production build and backend Prisma generation/TypeScript build passed.
+- [x] Frontend fast tests: 54 passed across 8 files.
+- [x] Backend fast tests: 75 passed across 12 files.
+- [x] Guarded PostgreSQL tests: 2 passed using the dedicated `job_tracker_test` configuration.
+
+The database/email error messages in fast-test output came from intentional simulated-failure cases in passing tests.
+
+### Final live walkthrough — owner-confirmed
+
+- [x] Login succeeds and the session survives a refresh.
+- [x] Dashboard, Applications, Analytics, and Profile open.
+- [x] A PDF preview opens, closes, and reopens.
+- [x] An unknown backend route returns the friendly 404; `/api/health` responds normally.
+
+This walkthrough was deliberately limited to the agreed checks. Registration, application CRUD, profile editing, real reset-email delivery, uploads/downloads, and cross-account file access were not all repeated during this final pass; their earlier records remain historical.
+
+### Deferred and optional follow-ups
+
+- Exhaustive accessibility/screen-reader auditing, additional contrast/hover cases, and populated application-velocity chart verification.
+- Additional Safari and physical-device coverage.
+- Individual page titles and profile-specific sharing metadata/images.
+- Repeating the complete public-profile error-state and Copy/View/LinkedIn/X/email walkthroughs. Existing features were reviewed; the exact earlier verification of every case could not be reconstructed, and the owner requested avoiding repeated checks.
+- Further PDF/image tuning, the minor LinkedIn description-length warning, and the existing optional backlog.
+
+This record closes the bounded Phase 7 work. Reuse the checklist at the top for future releases, with new dates and revisions.
