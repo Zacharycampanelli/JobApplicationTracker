@@ -61,4 +61,10 @@ app.get("/api/health", async (_req, res) => {
   }
 });
 
+app.use((_req, res) => {
+  res.status(404).json({
+    error: "We couldn't find that endpoint. Please check the URL and try again.",
+  })
+})
+
 export default app;
