@@ -118,28 +118,35 @@ const Profile = () => {
     } catch {
       toast.error("Unable to refresh your account. Please reload the page.");
     }
-  }
+  };
 
   const handleDefaultResumeChange = async (resumeId: number) => {
-    if(!user) return;
+    if (!user) return;
 
-    const nextResumePId = user.preferences?.defaultResumeId === resumeId ? null : resumeId
+    const nextResumePId =
+      user.preferences?.defaultResumeId === resumeId ? null : resumeId;
 
     try {
       const preferences = await updateDefaultResume(nextResumePId);
-  
+
       updateUser({
         ...user,
         preferences
-      })
+      });
 
-      toast.success(nextResumePId === null ? "Default resume cleared!" : "Default resume updated!");
-    } catch(error) {
+      toast.success(
+        nextResumePId === null
+          ? "Default resume cleared!"
+          : "Default resume updated!"
+      );
+    } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to update default resume"
+        error instanceof Error
+          ? error.message
+          : "Failed to update default resume"
       );
     }
-  }
+  };
 
   const onSubmit = async (data: ProfileValues) => {
     try {

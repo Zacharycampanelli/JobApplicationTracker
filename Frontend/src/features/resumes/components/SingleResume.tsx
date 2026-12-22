@@ -3,7 +3,7 @@ import type React from "react";
 import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
 
-import { API_URL } from "../../../api/api";
+import { ApiError } from "../../../api/api";
 import DownloadIcon from "../../../assets/images/download.svg?react";
 import PreviewIcon from "../../../assets/images/preview.svg?react";
 import SelectInput from "../../../assets/images/selectInput.svg?react";
@@ -13,7 +13,7 @@ import Button from "../../../components/ui/Button";
 import Card from "../../../components/ui/Card";
 import Modal from "../../../components/ui/Modal";
 import type { Resume } from "../../../types/types";
-import { deleteResume } from "../resumeApi";
+import { deleteResume, downloadResume } from "../resumeApi";
 
 const ResumePreview = lazy(() => import("./ResumePreview"));
 
@@ -40,6 +40,7 @@ const SingleResume = ({
   onDeleteSuccess
 }: SingleResumeProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isDownloadLoading, setIsDownloadLoading] = useState(false);
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
@@ -55,6 +56,37 @@ const SingleResume = ({
       toast.error(
         error instanceof Error ? error.message : "Failed to delete resume"
       );
+    }
+  };
+
+  const handleDownload = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    if (isDownloadLoading) {
+      return;
+    }
+    setIsDownloadLoading(true);
+    try {
+      const blob = await downloadResume(resume.id);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = resume.name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        toast.error("Your session has expired. Please sign in again.");
+      } else if (error instanceof ApiError && error.status === 404) {
+        toast.error(
+          "This resume is no longer available. Refresh the page and try again."
+        );
+      } else {
+        toast.error("Unable to download your résumé. Please try again.");
+      }
+    } finally {
+      setIsDownloadLoading(false);
     }
   };
 
@@ -108,6 +140,7 @@ const SingleResume = ({
         flex size-9 shrink-0 items-center justify-center rounded-control
         text-xl text-on-surface-secondary
         transition-colors duration-150
+        cursor-pointer
         hover:bg-error-container/30 hover:text-error
         focus-visible:outline-none
         focus-visible:ring-2
@@ -128,13 +161,20 @@ const SingleResume = ({
             <PreviewIcon aria-hidden="true" className="size-5 shrink-0" />
           </Button>
         )}
-        <a
-          href={`${API_URL}/api/resumes/${resume.id}/download`}
-          aria-label={`Download ${resume.name}`}
-          className="flex size-9 shrink-0 items-center justify-center rounded-control text-link hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+        <button
+          type="button"
+          onClick={handleDownload}
+          disabled={isDownloadLoading}
+          aria-label={
+            isDownloadLoading
+              ? `Downloading ${resume.name}`
+              : `Download ${resume.name}`
+          }
+          aria-busy={isDownloadLoading}
+          className="flex size-9 shrink-0 items-center justify-center rounded-control text-link cursor-pointer hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-wait disabled:opacity-50"
         >
           <DownloadIcon aria-hidden="true" />
-        </a>
+        </button>
       </div>
       <Modal
         title={resume.name}

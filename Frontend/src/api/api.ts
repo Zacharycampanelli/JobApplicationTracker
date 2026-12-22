@@ -10,7 +10,7 @@ export class ApiError extends Error {
   }
 }
 
-export const api = async (endpoint: string, options?: RequestInit) => {
+export const api = async (endpoint: string, options?: RequestInit, responseType: "json" | "blob" = "json") => {
   const isFormData = options?.body instanceof FormData;
 
   const res = await fetch(`${API_URL}/${endpoint}`, {
@@ -35,5 +35,5 @@ export const api = async (endpoint: string, options?: RequestInit) => {
     throw new ApiError(message, res.status);
   }
 
-  return res.json();
+  return responseType === "json" ? res.json() : res.blob();
 };

@@ -23,3 +23,7 @@ export const deleteResume = (id: number) => {
     method: "DELETE"
   });
 };
+
+export const downloadResume = (id: number): Promise<Blob> => {
+  return api(`api/resumes/${id}/download`, undefined, "blob");
+};

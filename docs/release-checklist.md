@@ -76,7 +76,7 @@ The Phase 3 and Phase 4 items below come from the owner's completed phase checkl
 - API coverage is focused on identified risks rather than every endpoint and error combination. Add tests when behavior changes or bugs appear.
 - The frontend build reports a bundle-size warning. Optimization is deferred; the build succeeds.
 - Resume downloads require a valid session and ownership. Public sharing links and inline previews are outside the current scope.
-- Direct download links can show an API error response if the session expires or the file is missing; there is no download-error toast.
+- The local résumé download button now shows friendly errors for expired sessions, missing files, and other failures. Direct visits to the API download URL still return API errors. Focused frontend regression coverage and deployment verification remain pending; see the local verification record below.
 - Uploads live on the backend filesystem/volume. Database backups alone do not preserve the files; follow the separate backup procedure.
 - The authentication rate limiter uses in-memory state shared across the protected authentication endpoints per IP. State resets on restart and is not shared between backend instances; distributed rate limiting is deferred for the current single-instance setup.
 - Email-provider behavior is mocked in automated tests. Real delivery depends on provider availability/configuration and is checked manually before release.
@@ -123,3 +123,13 @@ This walkthrough was deliberately limited to the agreed checks. Registration, ap
 - Further PDF/image tuning, the minor LinkedIn description-length warning, and the existing optional backlog.
 
 This record closes the bounded Phase 7 work. Reuse the checklist at the top for future releases, with new dates and revisions.
+
+## Friendly résumé-download errors — local verification
+
+The local implementation downloads through the API client, creates and cleans up a temporary object URL, and preserves the résumé filename. The button disables during the request and exposes loading feedback. HTTP 401 and 404 responses receive specific messages; other failures receive a friendly fallback. The download API function declares `Promise<Blob>` for callers; the shared client's JSON response typing remains permissive.
+
+- Owner-reported local manual checks passed: successful download with readable contents and expected filename, network failure, duplicate-click prevention under throttling, expired-session 401, and a seeded résumé with a missing physical file returning 404. Error cases kept the page open and reset the button.
+- Assistant-run TypeScript compilation and focused ESLint checks passed. Production bundling passed using installed Node 22.15.1; the shell's Node 21.6.1 could not run the current bundler. The existing PDF chunk-size warning remains.
+- Résumé component/API imports and their application/profile callers resolve successfully. No remaining moved or deleted files were found in Git status during review.
+- Focused automated regression coverage for the new frontend behavior remains pending. No backend or database changes were made, and their suites were not rerun for this feature.
+- These results apply to uncommitted local changes. Production deployment and live verification have not been established for this feature.
