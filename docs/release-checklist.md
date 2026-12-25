@@ -1,5 +1,13 @@
 # Release checklist and known limitations
 
+## Drag-and-drop résumé uploads — local verification
+
+- The picker and drop handler share the upload function in `ResumeManager.tsx`. Both check PDF/DOC/DOCX filename extensions and a 5 × 1024 × 1024 byte size limit before uploading; backend validation remains authoritative.
+- The upload button provides drag instructions and highlight styles, upload loading text, `aria-busy`, disabled controls, and a friendly failure toast. Existing upload API and list refresh are reused.
+- Owner-reported local checks passed: PDF drop and refreshed list, rejected unsupported extension, rejected oversized allowed file, offline failure and friendly toast, keyboard file-picker upload, and accepted DOC/DOCX uploads.
+- Assistant-run frontend TypeScript compilation, production bundling, and focused component ESLint passed using Node 22.15.1. Existing frontend suite: 57 tests passed across 9 files. No new automated drag-and-drop tests were added; the behavior-specific evidence above is manual.
+- The existing PDF chunk-size warning remains. Backend/database suites, dedicated mobile/device checks, production deployment, and live verification were not performed for this change. Implementation remains uncommitted at this verification checkpoint.
+
 Use this checklist before substantial deployments. Reset the boxes for each release and record the date and commit tested. Use disposable accounts and dummy files for manual checks.
 
 ## Automated checks
@@ -76,7 +84,7 @@ The Phase 3 and Phase 4 items below come from the owner's completed phase checkl
 - API coverage is focused on identified risks rather than every endpoint and error combination. Add tests when behavior changes or bugs appear.
 - The frontend build reports a bundle-size warning. Optimization is deferred; the build succeeds.
 - Resume downloads require a valid session and ownership. Public sharing links and inline previews are outside the current scope.
-- The local résumé download button now shows friendly errors for expired sessions, missing files, and other failures. Direct visits to the API download URL still return API errors. Focused frontend regression coverage and deployment verification remain pending; see the local verification record below.
+- The local résumé download button now shows friendly errors for expired sessions, missing files, and other failures. Direct visits to the API download URL still return API errors. Focused frontend regression tests pass; deployment verification remains pending. See the local verification record below.
 - Uploads live on the backend filesystem/volume. Database backups alone do not preserve the files; follow the separate backup procedure.
 - The authentication rate limiter uses in-memory state shared across the protected authentication endpoints per IP. State resets on restart and is not shared between backend instances; distributed rate limiting is deferred for the current single-instance setup.
 - Email-provider behavior is mocked in automated tests. Real delivery depends on provider availability/configuration and is checked manually before release.
@@ -131,5 +139,5 @@ The local implementation downloads through the API client, creates and cleans up
 - Owner-reported local manual checks passed: successful download with readable contents and expected filename, network failure, duplicate-click prevention under throttling, expired-session 401, and a seeded résumé with a missing physical file returning 404. Error cases kept the page open and reset the button.
 - Assistant-run TypeScript compilation and focused ESLint checks passed. Production bundling passed using installed Node 22.15.1; the shell's Node 21.6.1 could not run the current bundler. The existing PDF chunk-size warning remains.
 - Résumé component/API imports and their application/profile callers resolve successfully. No remaining moved or deleted files were found in Git status during review.
-- Focused automated regression coverage for the new frontend behavior remains pending. No backend or database changes were made, and their suites were not rerun for this feature.
+- Focused frontend regression tests: 3 passed in `SingleResume.test.tsx`, covering expired-session 401, missing-résumé 404, and a network-error fallback with the button re-enabled after failure. TypeScript compilation and focused ESLint also passed with the new tests. No backend or database changes were made, and their suites were not rerun for this feature.
 - These results apply to uncommitted local changes. Production deployment and live verification have not been established for this feature.

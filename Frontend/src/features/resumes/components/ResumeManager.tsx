@@ -1,5 +1,6 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
+import { twMerge } from "tailwind-merge";
 
 import Add from "../../../assets/images/add.svg?react";
 import ResumeIcon from "../../../assets/images/resume.svg?react";
@@ -31,26 +32,56 @@ const ResumeManager = ({
   selectedResumeId,
   onSelectResume
 }: ResumeManagerProps) => {
+  const [isUploading, setIsUploading] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleFileChange = async (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleUpload = async (file: File) => {
+    if (isUploading) return;
+    const allowedExtensions = [".pdf", ".doc", ".docx"];
+    const fileName = file.name.toLowerCase();
+    const isAllowed = allowedExtensions.some((type) => fileName.endsWith(type));
+    if (!isAllowed) {
+      toast.error("Please upload a PDF, DOC, or DOCX file.");
+      return;
+    }
+
+    const maxFileSize = 5 * 1024 * 1024;
+    if (file.size > maxFileSize) {
+      toast.error("Please choose a file no larger than 5 MB.");
+      return;
+    }
+    setIsUploading(true);
     try {
-      const file = event.target.files?.[0];
-      if (!file) {
-        return;
-      }
       const formData = new FormData();
       formData.append("resume", file);
       await uploadResume(formData);
       toast.success("Resume uploaded!");
       await onResumesChanged();
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to upload resume"
-      );
+    } catch {
+      toast.error("Unable to upload your résumé. Please try again.");
+    } finally {
+      setIsUploading(false);
     }
+  };
+
+  const handleFileChange = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
+    if (!file) {
+      return;
+    }
+    await handleUpload(file);
+  };
+
+  const handleDrop = async (event: React.DragEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    setIsDragging(false);
+
+    const droppedFile = event.dataTransfer.files?.[0];
+    if (!droppedFile) return;
+    await handleUpload(droppedFile);
   };
 
   const uploadButton = (
@@ -59,7 +90,19 @@ const ResumeManager = ({
         type="button"
         variant="secondary"
         onClick={() => fileInputRef.current?.click()}
-        className="
+        onDrop={handleDrop}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setIsDragging(true);
+        }}
+        onDragLeave={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+            setIsDragging(false);
+        }}
+        disabled={isUploading}
+        aria-busy={isUploading}
+        className={twMerge(
+          `
           h-auto min-h-24 w-full
           flex-col gap-3
           border border-dashed border-outline-variant
@@ -69,16 +112,25 @@ const ResumeManager = ({
           hover:border-primary
           hover:bg-primary-container/40
           hover:text-primary
-        "
+        `,
+          isDragging && "border-primary bg-primary-container/40 text-primary"
+        )}
       >
         <Add aria-hidden="true" className="fill-current" />
 
-        <span className="max-w-36 text-center">Upload New Asset Version</span>
+        <span className="max-w-36 text-center">
+          {isUploading
+            ? "Uploading résumé…"
+            : isDragging
+              ? "Drop résumé here"
+              : "Upload résumé or drag it here"}
+        </span>
       </Button>
       <input
         type="file"
         ref={fileInputRef}
         className="hidden"
+        disabled={isUploading}
         accept=".pdf,.doc,.docx"
         onChange={handleFileChange}
       />
