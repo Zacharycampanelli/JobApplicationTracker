@@ -1,5 +1,12 @@
 # Release checklist and known limitations
 
+## Targeted application API tests — local verification
+
+- Added a bounded four-test route batch in `Backend/src/routes/api/applicationRoutes.test.ts`, using Supertest through the Express app and real authentication, trusted-origin and request-validation middleware, with Prisma mocked.
+- Verified unauthenticated application requests return 401; inaccessible application lookup returns 404 and includes the signed-in user's ID; invalid status returns 400 before application lookup; and resetting an owned application from INTERVIEW to APPLIED returns 200, requests cleared milestone dates and records the expected STATUS_CHANGE activity.
+- Assistant-run backend fast suite passed: 79 tests across 13 files. Focused test-file ESLint and backend TypeScript (`tsc --noEmit`) passed using Node 22.15.1. Supertest required permission to open temporary local servers outside the sandbox.
+- The transaction mock executes the controller callback with mocked write methods. These checks do not establish actual database isolation, persistence or rollback. Guarded database tests, production deployment and live verification were not run for this batch. The latest test changes remain uncommitted at this checkpoint.
+
 ## Drag-and-drop résumé uploads — local verification
 
 - The picker and drop handler share the upload function in `ResumeManager.tsx`. Both check PDF/DOC/DOCX filename extensions and a 5 × 1024 × 1024 byte size limit before uploading; backend validation remains authoritative.
