@@ -9,4 +9,6 @@ Frontend/.env
 Backend/.env
 Backend/uploads/resumes
 Backend/uploads/avatars
-
+/playwright-report/
+/test-results/
+/playwright/.auth/

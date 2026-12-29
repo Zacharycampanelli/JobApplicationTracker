@@ -28,6 +28,8 @@
   },
   "homepage": "https://github.com/Zacharycampanelli/JobApplicationTracker#readme",
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
     "concurrently": "^9.2.1"
   }
 }
