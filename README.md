@@ -121,6 +121,33 @@ npm --prefix Backend run test:db
 
 These commands apply migrations to the configured test database and run the database test suite. Never point the test configuration at your development or production database.
 
+### Browser tests (Playwright)
+
+The small Chromium suite covers the login form, login/logout, and application create/edit/delete. It runs against real local servers and the dedicated `job_tracker_test` database, separately from `npm run check`.
+
+Use the pinned Node version (`nvm use`) and install project dependencies first. In `Backend/.env.test.local`, set `NODE_ENV=test`, a test-only `JWT_SECRET`, and both `DATABASE_URL` and `DIRECT_URL` to the local `job_tracker_test` database. Verify both URLs before applying test migrations; the migration command does not run the browser startup guard.
+
+From the repository root:
+
+```sh
+npx playwright install chromium
+npm --prefix Backend run test:db:migrate
+npm run test:e2e
+```
+
+Playwright starts the frontend on port 5174 and backend on port 5002 and stops them afterward. Both ports must be available. The backend startup script refuses a missing/unreadable test environment file, invalid database URL, non-loopback database host, database name other than `job_tracker_test`, or `NODE_ENV` other than `test`. Email placeholders satisfy startup checks; this suite does not send password-reset email.
+
+Tests create uniquely named disposable accounts via the local API. Login and application actions run in the browser. `finally` cleanup signs in through the API and deletes only that test account, including associated applications. Cleanup is attempted after assertion failures; a forcibly terminated process can leave test data behind. Do not run this suite against development or production data.
+
+To watch or step through a test:
+
+```sh
+npm run test:e2e -- --headed
+npm run test:e2e -- e2e/auth.spec.ts --debug
+```
+
+Tests and helpers are in `e2e/`; configuration is in `playwright.config.ts`. Generated results, reports, and saved authentication state are ignored by Git. Browser CI integration and additional browser/device coverage are outside this suite's scope.
+
 ## Architecture
 
 The React frontend sends HTTP requests to the Express backend. The backend validates requests, handles authentication and application logic, and accesses PostgreSQL through Prisma.

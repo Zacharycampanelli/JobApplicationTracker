@@ -1,5 +1,12 @@
 # Release checklist and known limitations
 
+## Small Playwright suite — local verification
+
+- Three Chromium tests passed across two files: login-form visibility, login/logout, and one complete application create/edit/delete workflow. Assertions check the created title, edited title, delete confirmation dialog, and absence of the deleted heading. Disposable accounts are registered with unique emails and deleted through API cleanup in `finally`.
+- Dedicated frontend/backend servers use ports 5174/5002. The backend startup guard loads `.env.test.local` and requires a local `job_tracker_test` URL and `NODE_ENV=test`. Database health connectivity was checked. The owner applied committed test migrations after a missing `defaultResumeId` column was found; the subsequent authentication and complete suite runs passed.
+- Strict TypeScript checking passed for the Playwright configuration, tests, and account helper. Backend TypeScript and focused startup-script ESLint passed. `npm run test:e2e -- --list` discovers all three tests; README documents preparation, execution and debug commands.
+- This verifies the bounded local browser suite, not production deployment or complete release readiness. Latest test/script/documentation changes remain uncommitted at this checkpoint. CI integration, additional browsers/devices and recovery from forcibly interrupted test cleanup were not verified.
+
 ## Targeted application API tests — local verification
 
 - Added a bounded four-test route batch in `Backend/src/routes/api/applicationRoutes.test.ts`, using Supertest through the Express app and real authentication, trusted-origin and request-validation middleware, with Prisma mocked.
@@ -87,7 +94,7 @@ The Phase 3 and Phase 4 items below come from the owner's completed phase checkl
 
 ### Phase 5 — Testing and download follow-ups
 
-- Browser workflows are checked manually; a small Playwright suite is deferred.
+- A small local Chromium Playwright suite covers authentication and application create/edit/delete. Other browser workflows remain manual; broader browser/device coverage and browser CI integration are outside this suite's scope.
 - API coverage is focused on identified risks rather than every endpoint and error combination. Add tests when behavior changes or bugs appear.
 - The frontend build reports a bundle-size warning. Optimization is deferred; the build succeeds.
 - Resume downloads require a valid session and ownership. Public sharing links and inline previews are outside the current scope.

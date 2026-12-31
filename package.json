@@ -13,7 +13,8 @@
     "prisma:generate": "cd Backend && npx prisma generate",
     "prisma:migrate": "cd Backend && npx prisma migrate dev",
     "prisma:studio": "cd Backend && npx prisma studio",
-    "check": "npm run lint && npm --prefix Frontend run build && npm --prefix Frontend run test:run && npm --prefix Backend run test:run"
+    "check": "npm run lint && npm --prefix Frontend run build && npm --prefix Frontend run test:run && npm --prefix Backend run test:run",
+    "test:e2e": "playwright test"
   },
   "repository": {
     "type": "git",
