@@ -1,5 +1,19 @@
 # Release checklist and known limitations
 
+## Portfolio Version 1.0 — release verification
+
+Release revision: `3ebdf47f021b51b1c69bd22ef56c4100a0b4bb4d`.
+
+All four required development tasks are complete within the approved junior full-stack scope: friendly résumé-download errors, drag-and-drop résumé uploads, targeted API tests, and the small Playwright suite. Phase 7 remains complete. Custom-domain and owned email-domain setup remain optional.
+
+- Assistant-run checks after the approved formatting cleanup passed: frontend/backend lint and builds, frontend/backend TypeScript checks, 57 frontend tests, 79 backend fast tests, all 3 Chromium Playwright tests, and Git whitespace checks. The applied cleanup exactly matched its approved preview.
+- The owner reported the separate guarded database suite passed against `job_tracker_test`. Its terminal output and test count were not independently retrieved for this final run.
+- The owner confirmed both Vercel and Railway use release commit `3ebdf47f` and confirmed completion of the requested bounded live walkthrough. Deployment dashboards, deployed revision IDs and live behavior were not independently inspected by the assistant.
+- The requested walkthrough covered login/logout, application create/edit/delete, résumé drag-and-drop, successful résumé downloads and friendly download errors. The owner's confirmation applies to that bounded walkthrough; it does not establish every item in the reusable checklist below.
+- Portfolio Version 1.0 is complete based on these automated results and owner confirmations. The existing PDF chunk-size warning remains accepted. Additional browsers/devices, broader testing and optional infrastructure are outside this release's agreed scope.
+
+Earlier task records below preserve what was known at their own verification checkpoints. Their uncommitted/deployment-pending statements are historical; this release record contains the subsequent completion evidence. The unchecked checklist sections remain reusable templates, not a claim of unfinished required development.
+
 ## Small Playwright suite — local verification
 
 - Three Chromium tests passed across two files: login-form visibility, login/logout, and one complete application create/edit/delete workflow. Assertions check the created title, edited title, delete confirmation dialog, and absence of the deleted heading. Disposable accounts are registered with unique emails and deleted through API cleanup in `finally`.
