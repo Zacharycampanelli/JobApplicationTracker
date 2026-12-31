@@ -14,7 +14,7 @@ const DoughnutChart = ({ data, options, className, ariaLabel }: DoughnutChartPro
         {
           responsive: true,
           maintainAspectRatio: false,
-          ...options}} />
+          ...options        }} />
     </div>
   );
 };

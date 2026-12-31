@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router";
 
-import careerPlanning from "../assets/images/CareerPlanning.png";
 import Add from "../assets/images/add.svg?react";
+import careerPlanning from "../assets/images/CareerPlanning.png";
 import Medal from "../assets/images/medal.svg?react";
 import Resume from "../assets/images/resume.svg?react";
 import SuccessApp from "../assets/images/successApp.svg?react";
@@ -62,7 +62,9 @@ const Dashboard = () => {
   const { applications, isLoading, errorMessage } = useApplications(); // Pre-filter applications by status before passing to search
 
   if (isLoading) return <LoadingState message="Loading dashboard..." />;
+
   if (errorMessage) return <ErrorState message={errorMessage} />;
+
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col bg-surface md:px-6 py-4 relative">
       {isMobile && <Header />}

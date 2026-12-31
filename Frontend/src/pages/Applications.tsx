@@ -76,6 +76,7 @@ const Applications = () => {
     }
 
     const status = STATUS_BY_FILTER[selectedFilter];
+
     return applications.filter((app) => app.status === status);
   }, [applications, mode, selectedFilter]);
 
@@ -91,13 +92,17 @@ const Applications = () => {
           new Date(b.appliedAt).getTime() - new Date(a.appliedAt).getTime()
         );
       }
+
       if (sortBy === "Oldest") {
         return (
           new Date(a.appliedAt).getTime() - new Date(b.appliedAt).getTime()
         );
       }
+
       if (sortBy === "Title") return a.title.localeCompare(b.title);
+
       if (sortBy === "Company") return a.company.localeCompare(b.company);
+
       return 0;
     });
   }, [filteredItems, sortBy]);
@@ -109,6 +114,7 @@ const Applications = () => {
     mode === "list" && isTabletUp && visibleCount < sortedApplications.length;
 
   if (isLoading) return <LoadingState message="Loading applications..." />;
+
   if (errorMessage) return <ErrorState message={errorMessage} />;
 
   return (

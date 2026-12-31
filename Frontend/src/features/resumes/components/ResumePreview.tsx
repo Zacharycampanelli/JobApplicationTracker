@@ -24,6 +24,7 @@ const ResumePreview = ({ resumeId }: ResumePreviewProps) => {
   const [numPages, setNumPages] = useState(0);
   useEffect(() => {
     const container = containerRef.current;
+
     if (!container) return;
 
     const observer = new ResizeObserver(([entry]) => {

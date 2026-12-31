@@ -16,7 +16,7 @@ const PipelineDistribution = ({
   data,
   className
 }: PipelineDistributionProps) => {
-  const textColor = useChartTextColor();  
+  const textColor = useChartTextColor();
   const isTabletUp = useBreakpoint("md");
 
   const chartData: ChartData<"doughnut" | "bar"> = {
@@ -109,7 +109,7 @@ const PipelineDistribution = ({
                 className="flex items-center justify-between"
               >
                 <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full" style={{backgroundColor: item.color}} />
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }} />
                   <span className="text-body-md text-on-surface-secondary">
                     {item.label}
                   </span>

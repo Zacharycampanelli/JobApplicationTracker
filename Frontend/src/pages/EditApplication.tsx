@@ -37,6 +37,7 @@ const EditApplication = () => {
 
   useEffect(() => {
     if (!id) return;
+
     const getApplication = async () => {
       const application = await getSingleApplication(id);
       setDefaultValues({
@@ -86,6 +87,7 @@ const EditApplication = () => {
 
   const handleDelete = async () => {
     if (!id) return;
+
     try {
       await deleteApplication(id);
       toast.success("Application deleted!");
@@ -98,8 +100,11 @@ const EditApplication = () => {
   };
 
   if (isLoading) return <LoadingState message="Loading application..." />;
+
   if (error) return <ErrorState message={error} />;
+
   if (!defaultValues) return <ErrorState message="Application not found" />;
+
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col bg-surface md:px-6 py-4 md:relative">
       {isMobile && <Header />}

@@ -1,10 +1,10 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
 
-import LoadingState from "./components/shared/LoadingState";
-import ThemeSync from "./components/ThemeSync";
 import AppWrapper from "./components/layout/AppWrapper";
 import AuthWrapper from "./components/layout/AuthWrapper";
+import LoadingState from "./components/shared/LoadingState";
+import ThemeSync from "./components/ThemeSync";
 import { AuthProvider } from "./context/AuthProvider";
 import GuestRoute from "./routes/GuestRoute";
 import ProtectedRoute from "./routes/ProtectedRoute";

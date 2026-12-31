@@ -212,6 +212,7 @@ const Profile = () => {
 
   const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+
     if (!file) return;
 
     const formData = new FormData();
@@ -234,7 +235,9 @@ const Profile = () => {
       e.target.value = "";
     }
   };
+
   if (isLoading) return <LoadingState message="Loading profile..." />;
+
   if (error) return <ErrorState message={error} />;
 
   return (

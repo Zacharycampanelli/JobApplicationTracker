@@ -17,7 +17,7 @@ export const protect = async (req: AuthRequest, res: Response, next: NextFunctio
   try {
     const token = req.cookies?.[AUTH_COOKIE_NAME];
 
-    if(typeof token !== "string" || token.length === 0) {
+    if (typeof token !== "string" || token.length === 0) {
       return res.status(401).json({ error: "Not authorized, no token provided" });
     }
 

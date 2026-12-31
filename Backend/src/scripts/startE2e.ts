@@ -2,7 +2,7 @@ import { config } from "dotenv";
 
 const result = config({
   path: ".env.test.local",
-  override: true
+  override: true,
 });
 
 if (result.error) {
@@ -17,12 +17,12 @@ if (!databaseUrlValue || !URL.canParse(databaseUrlValue)) {
 
 const databaseUrl = new URL(databaseUrlValue);
 const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(
-    databaseUrl.hostname
+    databaseUrl.hostname,
 );
 
 const isTestDatabase = databaseUrl.pathname === "/job_tracker_test";
 
-if(!isLocal || !isTestDatabase) {
+if (!isLocal || !isTestDatabase) {
     throw new Error("Browser tests require the local job_tracker_test database.");
 }
 

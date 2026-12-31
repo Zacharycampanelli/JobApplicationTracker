@@ -47,7 +47,7 @@ const SourceBreakdownChart = ({
       y: {
         ticks: {
           color: textColor
-        },  
+        },
         grid: {
           display: false
         }
@@ -55,7 +55,7 @@ const SourceBreakdownChart = ({
     }
   };
 
-  const sourceSummary  = data.map((item) => `${item.label}: ${item.value}`).join(". ")
+  const sourceSummary = data.map((item) => `${item.label}: ${item.value}`).join(". ");
 
   return (
     <Card className={`min-w-0 ${className ?? ""}`}>

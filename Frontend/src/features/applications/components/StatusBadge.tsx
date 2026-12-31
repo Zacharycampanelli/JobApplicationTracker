@@ -28,6 +28,7 @@ const labels = {
 
 const StatusBadge = ({ status, variant = "soft" }: StatusBadgeProps) => {
   const isSoft = variant === "soft";
+
   return (
     <span
       className={`

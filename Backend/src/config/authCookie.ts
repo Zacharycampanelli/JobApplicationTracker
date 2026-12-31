@@ -6,5 +6,5 @@ export const getAuthCookieOptions = (): CookieOptions => ({
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
-    path: "/api"
+    path: "/api",
 });

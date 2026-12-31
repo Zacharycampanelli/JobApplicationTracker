@@ -35,6 +35,7 @@ const LoginForm = () => {
 
   const onSubmit = async (data: LoginValues) => {
     setLoginError("");
+
     try {
       await loginUser(data);
       const user = await getMe();

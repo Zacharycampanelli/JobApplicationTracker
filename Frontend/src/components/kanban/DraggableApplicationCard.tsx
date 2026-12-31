@@ -15,6 +15,7 @@ const DraggableApplicationCard = ({
     type: "application",
     data: { status: app.status }
   });
+
   return (
     <div
       ref={ref}

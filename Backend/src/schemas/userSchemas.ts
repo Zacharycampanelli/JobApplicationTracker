@@ -26,5 +26,5 @@ export const deleteAccountSchema = z.object({
 });
 
 export const updateDefaultResumeSchema = z.object({
-  resumeId: z.number().int().positive().nullable()
-})
+  resumeId: z.number().int().positive().nullable(),
+});

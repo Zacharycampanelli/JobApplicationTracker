@@ -29,12 +29,17 @@ const applicationSchema = z
     link: z.preprocess(
       (value) => {
         if (value === null || value === undefined) return "";
+
         if (typeof value !== "string") return value;
+
         const trimmedValue = value.trim();
+
         if (!trimmedValue) return "";
+
         if (/^https?:\/\//i.test(trimmedValue)) {
           return trimmedValue;
         }
+
         return `https://${trimmedValue}`;
       },
       z.string().url("Invalid URL").optional().or(z.literal(""))
@@ -90,6 +95,7 @@ const applicationSchema = z
         message: "First response date cannot be before applied date"
       });
     }
+
     if (
       (data.status === "INTERVIEW" || data.status === "OFFER") &&
       data.interviewAt &&

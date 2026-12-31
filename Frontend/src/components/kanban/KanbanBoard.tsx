@@ -36,12 +36,15 @@ const KanbanBoard = ({ applications, moveApplication }: KanbanBoardProps) => {
 
   const handleDragEnd = async (event: DragEndEvent) => {
     if (event.canceled) return;
+
     const { source, target } = event.operation;
 
     const applicationId = source?.id;
+
     if (typeof applicationId !== "string") return;
 
     const newStatus = target?.id as JobStatus;
+
     if (!isJobStatus(newStatus)) return;
 
     try {

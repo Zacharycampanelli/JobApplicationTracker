@@ -64,6 +64,7 @@ export const register = async (req: Request, res: Response) => {
     return res.status(201).json({ message: "User registered successfully", user });
   } catch (error) {
     console.error("Error registering user:", error);
+
     return res.status(500).json({ error: "Failed to register user" });
   }
 };
@@ -108,6 +109,7 @@ export const login = async (req: Request, res: Response) => {
     });
   } catch (error) {
     console.error("Error logging in:", error);
+
     return res.status(500).json({ error: "Failed to login" });
   }
 };
@@ -116,12 +118,13 @@ export const logout = (_req: Request, res: Response) => {
   res.clearCookie(AUTH_COOKIE_NAME, getAuthCookieOptions());
 
   return res.status(200).json({ message: "Logged out successfully" });
-}
+};
 
 export const getMe = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     if (!req.user) {
       res.status(401).json({ error: "Not authorized" });
+
       return;
     }
 
@@ -164,6 +167,7 @@ export const getMe = async (req: AuthRequest, res: Response): Promise<void> => {
 
     if (!user) {
       res.status(404).json({ error: "User not found" });
+
       return;
     }
 
@@ -201,9 +205,9 @@ export const forgotPassword = async (req: Request, res: Response) => {
       where: {
         expiresAt: {
           lt: new Date(),
-        }
-      }
-    })
+        },
+      },
+    });
 
     const resetToken = crypto.randomBytes(32).toString("hex");
     const tokenHash = crypto.createHash("sha256").update(resetToken).digest("hex");
@@ -224,6 +228,7 @@ export const forgotPassword = async (req: Request, res: Response) => {
     });
   } catch (error) {
     console.error("Error requesting password reset:", error);
+
     return res.status(500).json({ error: "Failed to request password reset" });
   }
 };
@@ -231,6 +236,7 @@ export const forgotPassword = async (req: Request, res: Response) => {
 export const resetPassword = async (req: Request, res: Response) => {
   try {
     const { token, password } = req.body;
+
     if (!token || !password) {
       return res.status(400).json({ error: "Token and password are required" });
     }
@@ -243,12 +249,15 @@ export const resetPassword = async (req: Request, res: Response) => {
     const resetRecord = await prisma.passwordResetToken.findUnique({
       where: { tokenHash },
     });
+
     if (!resetRecord) {
       return res.status(404).json({ error: "Invalid or expired reset token" });
     }
+
     if (resetRecord.expiresAt < new Date()) {
       return res.status(400).json({ error: "Reset token has expired" });
     }
+
     const hashedPassword = await hashPassword(password);
 
     await prisma.$transaction([
@@ -263,9 +272,11 @@ export const resetPassword = async (req: Request, res: Response) => {
         where: { userId: resetRecord.userId },
       }),
     ]);
+
     return res.status(200).json({ message: "Password reset successful" });
   } catch (error) {
     console.error("Error resetting password:", error);
+
     return res.status(500).json({ error: "Failed to reset password" });
   }
 };
@@ -321,6 +332,7 @@ export const changePassword = async (req: AuthRequest, res: Response) => {
     return res.status(200).json({ message: "Password changed successfully" });
   } catch (error) {
     console.error("Error changing password:", error);
+
     return res.status(500).json({ error: "Failed to change password" });
   }
 };

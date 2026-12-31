@@ -23,6 +23,7 @@ type ParseApplicationPayloadResult = { success: false; error: string } | { succe
 
 const parseOptionalDate = (value: unknown, label: string) => {
   if (value === undefined) return { success: true as const, value: undefined };
+
   if (value === null || value === "") return { success: true as const, value: null };
 
   const date = new Date(String(value));
@@ -36,6 +37,7 @@ const parseOptionalDate = (value: unknown, label: string) => {
 
 const parseOptionalNumber = (value: unknown, label: string) => {
   if (value === undefined) return { success: true as const, value: undefined };
+
   if (value === null || value === "") return { success: true as const, value: null };
 
   const num = Number(value);
@@ -49,6 +51,7 @@ const parseOptionalNumber = (value: unknown, label: string) => {
 
 const toDateOnly = (value: Date | null | undefined) => {
   if (!value) return value;
+
   return value.toISOString().slice(0, 10);
 };
 
@@ -117,6 +120,7 @@ export const parseApplicationPayload = (applicationData: unknown): ParseApplicat
   }
 
   const allowedSources = ["LINKEDIN", "INDEED", "COMPANY_SITE", "REFERRAL", "RECRUITER", "NETWORKING", "OTHER"];
+
   if (
     source !== undefined &&
     source !== null &&
@@ -130,6 +134,7 @@ export const parseApplicationPayload = (applicationData: unknown): ParseApplicat
   }
 
   const allowedWorkModes = ["REMOTE", "HYBRID", "ONSITE"];
+
   if (
     workMode !== undefined &&
     workMode !== null &&
@@ -171,16 +176,19 @@ export const parseApplicationPayload = (applicationData: unknown): ParseApplicat
   }
 
   const parsedInterviewAt = parseOptionalDate(interviewAt, "interview");
+
   if (!parsedInterviewAt.success) {
     return { success: false, error: parsedInterviewAt.error };
   }
 
   const parsedOfferAt = parseOptionalDate(offerAt, "offer");
+
   if (!parsedOfferAt.success) {
     return { success: false, error: parsedOfferAt.error };
   }
 
   const parsedRejectedAt = parseOptionalDate(rejectedAt, "rejected");
+
   if (!parsedRejectedAt.success) {
     return { success: false, error: parsedRejectedAt.error };
   }

@@ -28,6 +28,7 @@ const Analytics = () => {
     : [analyticsData.peakActivity.label];
 
   if (isLoading) return <LoadingState message="Loading analytics..." />;
+
   if (errorMessage) return <ErrorState message={errorMessage} />;
 
   return (

@@ -11,7 +11,7 @@ import { deleteAccount } from "../../auth/authApi";
 const deleteAccountFormSchema = z
   .object({
     password: z.string().min(1, "Password is required")
-  })
+  });
 
 type DeleteAccountFormValues = z.infer<typeof deleteAccountFormSchema>;
 
@@ -37,7 +37,7 @@ const DeleteAccountForm = () => {
       const result = await deleteAccount({
         password: data.password
       });
-      clearAuthState(result.message)
+      clearAuthState(result.message);
     } catch (error) {
       setRequestError(
         error instanceof Error ? error.message : "Unable to delete account"

@@ -92,7 +92,7 @@ const AddApplication = () => {
             appliedAt: new Date().toISOString().slice(0, 10),
             notes: "",
             link: "",
-            resumeId: user?.preferences?.defaultResumeId ?? undefined,
+            resumeId: user?.preferences?.defaultResumeId ?? undefined
           }}
         />
       </main>

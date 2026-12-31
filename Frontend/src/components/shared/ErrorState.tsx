@@ -28,7 +28,7 @@ const ErrorState = ({
             <div className="mt-5">{action}</div>
         )}
     </div>
-  )
-}
+  );
+};
 
-export default ErrorState
+export default ErrorState;

@@ -3,7 +3,7 @@ import { NextFunction, Request, Response } from "express";
 export const csrfProtection = (
     req: Request,
     res: Response,
-    next: NextFunction
+    next: NextFunction,
 ) => {
     if (["GET", "HEAD", "OPTIONS"].includes(req.method)) {
         return next();
@@ -21,4 +21,4 @@ export const csrfProtection = (
     }
 
     next();
-}
+};

@@ -85,7 +85,7 @@ describe("POST /api/auth/login with PostgreSQL", () => {
     });
     expect(response.headers["set-cookie"]).toEqual(
     expect.arrayContaining([
-      expect.stringMatching(/^authToken=.+;.*HttpOnly/i)
-    ]))
+      expect.stringMatching(/^authToken=.+;.*HttpOnly/i),
+    ]));
   });
 });

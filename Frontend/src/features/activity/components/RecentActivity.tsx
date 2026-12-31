@@ -15,7 +15,7 @@ const RecentActivity = () => {
     const loadActivities = async () => {
       try {
         const data = await getUserRecentActivities();
-        setActivities(data)
+        setActivities(data);
       } catch (error) {
         setError(
           error instanceof Error ? error.message : "Failed to load activities"

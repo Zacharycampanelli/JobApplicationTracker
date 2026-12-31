@@ -14,8 +14,8 @@ export const login = (data: LoginValues) => {
 };
 
 export const logout = () => {
-  return api("api/auth/logout", { method: "POST"});
-}
+  return api("api/auth/logout", { method: "POST" });
+};
 
 export const getMe = () => {
   return api("api/auth/me");
@@ -35,9 +35,9 @@ export const resetPassword = (data: { token: string; password: string }) => {
   });
 };
 
-export const deleteAccount = (data: {password: string}) => {
+export const deleteAccount = (data: { password: string }) => {
   return api("api/users/me", {
     method: "DELETE",
     body: JSON.stringify(data)
-  })
-}
+  });
+};

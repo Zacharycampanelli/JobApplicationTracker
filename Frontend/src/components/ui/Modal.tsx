@@ -35,6 +35,7 @@ const Modal = ({
 
   useEffect(() => {
     const dialog = dialogRef.current;
+
     if (!dialog) return;
 
     if (isOpen) {
@@ -47,8 +48,10 @@ const Modal = ({
   const handleClose = () => {
     if (closeAction) {
       navigate(closeAction);
+
       return;
     }
+
     onClose();
   };
 

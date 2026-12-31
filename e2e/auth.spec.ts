@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+
 import { createTestAccount, deleteTestAccount } from "./helpers/testAccount";
 
 test("shows the login form", async ({ page }) => {
@@ -22,9 +23,7 @@ test("signs in and logs out", async ({ page, request }) => {
 
         await page.getByRole("button", { name: "Logout", exact: true }).click();
         await expect(page).toHaveURL("http://localhost:5174/login");
-
-        
     } finally {
         await deleteTestAccount(request, account);
     }
-})
+});

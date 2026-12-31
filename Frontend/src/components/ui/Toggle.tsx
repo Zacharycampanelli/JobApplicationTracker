@@ -42,7 +42,7 @@ const Toggle = ({
         role="switch"
         aria-checked={checked}
         aria-label={
-          ariaLabel ?? (secondLabel ? `${label ?? 'First option'} / ${secondLabel}` : label ?? "Toggle setting")
+          ariaLabel ?? (secondLabel ? `${label ?? "First option"} / ${secondLabel}` : label ?? "Toggle setting")
         }
         disabled={disabled}
         onClick={() => onChange(!checked)}

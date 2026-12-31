@@ -46,7 +46,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const logout = async (message?: string) => {
     await logoutRequest();
-    clearAuthState(message)
+    clearAuthState(message);
   };
 
   const updateUser = (userData: User) => {

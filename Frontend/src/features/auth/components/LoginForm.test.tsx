@@ -99,7 +99,7 @@ describe("LoginForm", () => {
       token: "test-token"
     });
 
-    mockedGetMe.mockResolvedValue(returnedUser)
+    mockedGetMe.mockResolvedValue(returnedUser);
 
     const { handleLogin } = renderLoginForm();
 
@@ -124,7 +124,7 @@ describe("LoginForm", () => {
       email: "user@example.com",
       password: "password123"
     });
-    expect(mockedGetMe).toHaveBeenCalledTimes(1)
+    expect(mockedGetMe).toHaveBeenCalledTimes(1);
     expect(handleLogin).toHaveBeenCalledTimes(1);
     expect(handleLogin).toHaveBeenCalledWith(returnedUser);
 

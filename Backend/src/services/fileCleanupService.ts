@@ -16,22 +16,23 @@ export const processFileDeletionTask = async (task: {
             throw error;
         }
     }
+
     await prisma.fileDeletionTask.delete({
-        where: { id: task.id }
-    })
+        where: { id: task.id },
+    });
 };
 
 export const retryPendingFileDeletions = async () => {
     const tasks = await prisma.fileDeletionTask.findMany({
         orderBy: { id: "asc" },
-        take: 100
+        take: 100,
     });
+
     for (const task of tasks) {
         try {
-            await processFileDeletionTask(task)
-
+            await processFileDeletionTask(task);
         } catch (error) {
             console.error("Failed to retry file deletions", error);
         }
     }
-}
+};

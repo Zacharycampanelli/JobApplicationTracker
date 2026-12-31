@@ -122,4 +122,4 @@ export type ApplicationActivity = {
   createdAt: string;
   applicationId?: number | null;
   userId: number;
-}
+};

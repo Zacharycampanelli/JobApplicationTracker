@@ -44,6 +44,7 @@ const PasswordResetForm = () => {
 
     if (!token) {
       setRequestError("This password reset link is invalid");
+
       return;
     }
 

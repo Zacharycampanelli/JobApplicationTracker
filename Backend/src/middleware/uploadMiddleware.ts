@@ -35,6 +35,7 @@ const uploadResumeFile = multer({
     if (!allowedMimeTypes.includes(file.mimetype)) {
       return cb(new Error("Only PDF, DOC, AND DOCX files are allowed."));
     }
+
     cb(null, true);
   },
   limits: {
@@ -47,9 +48,11 @@ export const handleResumeUpload = (req: AuthRequest, res: Response, next: NextFu
     if (error instanceof multer.MulterError) {
       return res.status(400).json({ message: error.message });
     }
+
     if (error) {
       return res.status(400).json({ message: error.message });
     }
+
     next();
   });
 };
@@ -79,6 +82,7 @@ const uploadAvatarFile = multer({
     if (!allowedAvatarMimeTypes.includes(file.mimetype)) {
       return cb(new Error("Only JPG, PNG, and WEBP files are allowed."));
     }
+
     cb(null, true);
   },
   limits: {
@@ -91,9 +95,11 @@ export const uploadAvatarMiddleware = (req: AuthRequest, res: Response, next: Ne
     if (error instanceof multer.MulterError) {
       return res.status(400).json({ message: error.message });
     }
+
     if (error) {
       return res.status(400).json({ message: error.message });
     }
+
     next();
   });
 };

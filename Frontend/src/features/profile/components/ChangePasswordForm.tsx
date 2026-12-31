@@ -44,11 +44,10 @@ const ChangePasswordForm = () => {
     try {
       await changePassword({
         oldPassword: data.oldPassword,
-        newPassword: data.password,
+        newPassword: data.password
       });
 
       clearAuthState("Your password has been changed. Please log in.");
-  
     } catch (error) {
       setRequestError(
         error instanceof Error ? error.message : "Unable to change password"

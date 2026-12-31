@@ -114,8 +114,10 @@ const getSourceBreakdown = (
   const counts = applications.reduce<Record<string, number>>((acc, app) => {
     const source = app.source ?? "OTHER";
     acc[source] = (acc[source] ?? 0) + 1;
+
     return acc;
   }, {});
+
   return Object.entries(counts).map(([source, value]) => ({
     label: sourceLabels[source] ?? source,
     value,

@@ -69,6 +69,7 @@ describe("parseApplicationPayload", () => {
     if (!result.success) {
       throw new Error(`Expected parsing to succeed: ${result.error}`);
     }
+
     expect(result.data.firstResponseAt).toEqual(new Date("2026-07-05"));
   });
 
@@ -101,6 +102,7 @@ describe("parseApplicationPayload", () => {
     if (!result.success) {
       throw new Error(`Expected parsing to succeed: ${result.error}`);
     }
+
     expect(result.data.status).toBe("REJECTED");
     expect(result.data.firstResponseAt).toBeNull();
     expect(result.data.rejectedAt).toBeInstanceOf(Date);

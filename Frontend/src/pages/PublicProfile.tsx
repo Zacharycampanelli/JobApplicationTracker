@@ -36,6 +36,7 @@ const PublicProfile = () => {
       if (!Number.isInteger(profileId) || profileId <= 0) {
         setEmpty(true);
         setIsLoading(false);
+
         return;
       }
 
@@ -70,7 +71,9 @@ const PublicProfile = () => {
   }, [id]);
 
   if (isLoading) return <LoadingState message="Loading profile..." />;
+
   if (error) return <ErrorState message={error} />;
+
   if (empty)
     return (
       <EmptyState

@@ -10,6 +10,7 @@ export const getAllApplications = async (req: AuthRequest, res: Response) => {
     if (!req.user) {
       return res.status(401).json({ error: "Not authorized" });
     }
+
     const applications = await prisma.jobApplication.findMany({
       where: { userId: req.user.userId },
       select: {
@@ -76,6 +77,7 @@ export const getRecentApplications = async (req: AuthRequest, res: Response) => 
     if (!req.user) {
       return res.status(401).json({ error: "Not authorized" });
     }
+
     const applications = await prisma.jobApplication.findMany({
       where: { userId: req.user.userId },
       select: {
@@ -115,11 +117,13 @@ export const createApplication = async (req: AuthRequest, res: Response) => {
     }
 
     const parsed = parseApplicationPayload(req.body);
+
     if (!parsed.success) {
       return res.status(400).json({ error: parsed.error });
     }
 
     let resume = null;
+
     if (req.body.resumeId) {
       const resumeId = Number(req.body.resumeId);
 
@@ -133,6 +137,7 @@ export const createApplication = async (req: AuthRequest, res: Response) => {
           userId: req.user.userId,
         },
       });
+
       if (!resume) {
         return res.status(404).json({ error: "Resume not found" });
       }
@@ -158,6 +163,7 @@ export const createApplication = async (req: AuthRequest, res: Response) => {
           applicationId: app.id,
         },
       });
+
       return app;
     });
 
@@ -192,11 +198,13 @@ export const updateApplication = async (req: AuthRequest, res: Response) => {
     }
 
     const parsed = parseApplicationPayload(req.body);
+
     if (!parsed.success) {
       return res.status(400).json({ error: parsed.error });
     }
 
     let resume = null;
+
     if (req.body.resumeId) {
       const resumeId = Number(req.body.resumeId);
 
@@ -253,6 +261,7 @@ export const updateApplication = async (req: AuthRequest, res: Response) => {
           },
         });
       }
+
       return updatedApp;
     });
 
@@ -331,6 +340,7 @@ export const updateApplicationStatus = async (req: AuthRequest, res: Response) =
           },
         });
       }
+
       return updatedApp;
     });
 
@@ -359,6 +369,7 @@ export const deleteApplication = async (req: AuthRequest, res: Response) => {
         userId: req.user.userId,
       },
     });
+
     if (!application) {
       return res.status(404).json({ error: "Application not found" });
     }

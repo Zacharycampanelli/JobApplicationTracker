@@ -1,7 +1,7 @@
-import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
-import svgr from 'vite-plugin-svgr'
-import { defineConfig } from 'vitest/config'
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import svgr from "vite-plugin-svgr";
+import { defineConfig } from "vitest/config";
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -10,11 +10,11 @@ export default defineConfig({
     proxy: {
       "/api": {
         target: "http://localhost:5001",
-        changeOrigin: true,
+        changeOrigin: true
       },
       "/uploads": {
         target: "http://localhost:5001",
-        changeOrigin: true,
+        changeOrigin: true
       }
     }
   },
@@ -25,4 +25,4 @@ export default defineConfig({
       provider: "v8"
     }
   }
-})
+});

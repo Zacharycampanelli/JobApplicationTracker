@@ -290,14 +290,14 @@ describe("interviewRate", () => {
       makeApplication({
         publicId: "application-4",
         status: "REJECTED"
-      }),
+      })
 
     ];
     // Act
     const result = interviewRate(applications);
     // Assert
     expect(result).toBe(33);
-  })
+  });
 });
 
 describe("applicationCount", () => {
@@ -328,8 +328,8 @@ describe("applicationCount", () => {
   });
 });
 
-describe("averageResponseDays", ()=> {
-  test("returns 0 when there are no applications", ()=> {
+describe("averageResponseDays", () => {
+  test("returns 0 when there are no applications", () => {
     // Arrange
     const applications: JobApplication[] = [];
 
@@ -338,8 +338,8 @@ describe("averageResponseDays", ()=> {
 
     // Assert
     expect(result).toBe(0);
-  })
-  test("returns the number of days when there is 1 response", ()=> {
+  });
+  test("returns the number of days when there is 1 response", () => {
     // Arrange
     const applications: JobApplication[] = [
       makeApplication({
@@ -355,9 +355,9 @@ describe("averageResponseDays", ()=> {
 
     // Assert
     expect(result).toBe(2);
-  })
+  });
 
-  test("returns the average number of days it takes to get a response", ()=> {
+  test("returns the average number of days it takes to get a response", () => {
     const applications: JobApplication[] = [
       makeApplication({
         publicId: "application-1",
@@ -378,8 +378,8 @@ describe("averageResponseDays", ()=> {
 
     // Assert
     expect(result).toBe(3);
-  })
-  test("applications with partial dates should round down", ()=> {
+  });
+  test("applications with partial dates should round down", () => {
     // Arrange
     const applications: JobApplication[] = [
       makeApplication({
@@ -395,8 +395,8 @@ describe("averageResponseDays", ()=> {
 
     // Assert
     expect(result).toBe(0);
-  })
-  test("applications with no response are ignored in the calculation", ()=> {
+  });
+  test("applications with no response are ignored in the calculation", () => {
     // Arrange
     const applications: JobApplication[] = [
       makeApplication({
@@ -418,9 +418,9 @@ describe("averageResponseDays", ()=> {
 
     // Assert
     expect(result).toBe(2);
-  })
+  });
 
-  test("averages resulting in a fraction are rounded down", ()=> {
+  test("averages resulting in a fraction are rounded down", () => {
     // Arrange
     const applications: JobApplication[] = [
       makeApplication({
@@ -442,5 +442,5 @@ describe("averageResponseDays", ()=> {
 
     // Assert
     expect(result).toBe(2);
-  })
-})
+  });
+});

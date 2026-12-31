@@ -9,9 +9,11 @@ const ProtectedRoute = () => {
     if (isLoading) {
         return <LoadingState message="Loading your account" />;
     }
+
     if (!isAuthenticated) {
         return <Navigate to="/login" replace />;
     }
+
     return <Outlet />;
 };
 

@@ -28,6 +28,7 @@ app.use(
     origin: (origin, callback) => {
       if (!origin || origin === frontendUrl) {
         callback(null, true);
+
         return;
       }
 

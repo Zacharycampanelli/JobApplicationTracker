@@ -9,23 +9,23 @@ const { findUserMock, findApplicationMock, updateApplicationMock, createActivity
     findApplicationMock: vi.fn(),
     updateApplicationMock: vi.fn(),
     createActivityMock: vi.fn(),
-    transactionMock: vi.fn()
+    transactionMock: vi.fn(),
 }));
 
 vi.mock("../../lib/prisma", () => ({
     prisma: {
         user: {
-            findUnique: findUserMock
+            findUnique: findUserMock,
         },
         jobApplication: {
             findFirst: findApplicationMock,
-            update: updateApplicationMock
+            update: updateApplicationMock,
         },
         applicationActivity: {
-            create: createActivityMock
+            create: createActivityMock,
         },
-        $transaction: transactionMock
-    }
+        $transaction: transactionMock,
+    },
 }));
 
 describe("Application routes", () => {
@@ -34,13 +34,13 @@ describe("Application routes", () => {
         transactionMock.mockImplementation(async (callback) => {
             return callback({
                 jobApplication: {
-                    update: updateApplicationMock
+                    update: updateApplicationMock,
                 },
                 applicationActivity: {
-                    create: createActivityMock
-                }
-            })
-        })
+                    create: createActivityMock,
+                },
+            });
+        });
         vi.stubEnv("JWT_SECRET", "application-route-test-secret");
         vi.stubEnv("FRONTEND_URL", "http://localhost:5173");
     });
@@ -52,7 +52,7 @@ describe("Application routes", () => {
     it("rejects application requests without a session", async () => {
         const response = await request(app).get("/api/applications");
 
-        expect(response.status).toBe(401)
+        expect(response.status).toBe(401);
     });
 
     it("returns 404 when an application is not accessible to the user", async () => {
@@ -61,7 +61,7 @@ describe("Application routes", () => {
 
         const token = jwt.sign(
             { userId: 1, sessionVersion: 0 },
-            "application-route-test-secret"
+            "application-route-test-secret",
         );
 
         const response = await request(app).get("/api/applications/example-application").set("Cookie", `authToken=${token}`);
@@ -70,24 +70,24 @@ describe("Application routes", () => {
         expect(findApplicationMock).toHaveBeenCalledWith({
             where: {
                 publicId: "example-application",
-                userId: 1
-            }
-        })
-    })
+                userId: 1,
+            },
+        });
+    });
 
     it("rejects an invalid application status before the application lookup", async () => {
         findUserMock.mockResolvedValue({ sessionVersion: 0 });
 
         const token = jwt.sign(
             { userId: 1, sessionVersion: 0 },
-            "application-route-test-secret"
+            "application-route-test-secret",
         );
 
         const response = await request(app).patch("/api/applications/example-application/status").set("Cookie", `authToken=${token}`).set("Origin", "http://localhost:5173").send({ status: "INVALID" });
 
         expect(response.status).toBe(400);
         expect(findApplicationMock).not.toHaveBeenCalled();
-    })
+    });
 
     it("updates an owned application back to APPLIED", async () => {
         const application = {
@@ -100,7 +100,7 @@ describe("Application routes", () => {
             firstResponseAt: new Date("2026-12-01T12:00:00Z"),
             interviewAt: new Date("2026-12-02T12:00:00Z"),
             offerAt: null,
-            rejectedAt: null
+            rejectedAt: null,
         };
 
         findUserMock.mockResolvedValue({ sessionVersion: 0 });
@@ -111,7 +111,7 @@ describe("Application routes", () => {
             firstResponseAt: null,
             interviewAt: null,
             offerAt: null,
-            rejectedAt: null
+            rejectedAt: null,
         };
 
         updateApplicationMock.mockResolvedValue(updatedApplication);
@@ -119,7 +119,7 @@ describe("Application routes", () => {
 
         const token = jwt.sign(
             { userId: 1, sessionVersion: 0 },
-            "application-route-test-secret"
+            "application-route-test-secret",
         );
 
         const response = await request(app).patch("/api/applications/example-application/status").set("Cookie", `authToken=${token}`).set("Origin", "http://localhost:5173").send({ status: "APPLIED" });
@@ -131,21 +131,21 @@ describe("Application routes", () => {
         expect(findApplicationMock).toHaveBeenCalledWith({
             where: {
                 publicId: "example-application",
-                userId: 1
-            }
-        })
+                userId: 1,
+            },
+        });
         expect(updateApplicationMock).toHaveBeenCalledWith({
             where: {
-                publicId: "example-application"
+                publicId: "example-application",
             },
             data: {
                 status: "APPLIED",
                 firstResponseAt: null,
                 interviewAt: null,
                 offerAt: null,
-                rejectedAt: null
-            }
-        })
+                rejectedAt: null,
+            },
+        });
 
         expect(createActivityMock).toHaveBeenCalledWith({
             data: {
@@ -155,9 +155,8 @@ describe("Application routes", () => {
                 userId: 1,
                 applicationId: application.id,
                 fromStatus: "INTERVIEW",
-                toStatus: "APPLIED"
-            }
-        })
-
-    })
+                toStatus: "APPLIED",
+            },
+        });
+    });
 });

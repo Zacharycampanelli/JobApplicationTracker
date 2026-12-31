@@ -1,8 +1,9 @@
 import { test, expect } from "@playwright/test";
+
 import {
     createTestAccount,
     deleteTestAccount
-} from "./helpers/testAccount"
+} from "./helpers/testAccount";
 
 test("creates, edits, and deletes an application", async ({ page, request }) => {
     const account = await createTestAccount(request);
@@ -26,7 +27,7 @@ test("creates, edits, and deletes an application", async ({ page, request }) => 
             exact: true
         }).click();
 
-        await expect(page).toHaveURL("http://localhost:5174/applications")
+        await expect(page).toHaveURL("http://localhost:5174/applications");
         await expect(page.getByRole("heading", { name: "Software Engineer", exact: true })).toBeVisible();
 
         await page.getByRole("button", {
@@ -42,7 +43,7 @@ test("creates, edits, and deletes an application", async ({ page, request }) => 
             exact: true
         }).click();
 
-        await expect(page).toHaveURL("http://localhost:5174/applications")
+        await expect(page).toHaveURL("http://localhost:5174/applications");
 
         await expect(
             page.getByRole("heading", {
@@ -76,9 +77,7 @@ test("creates, edits, and deletes an application", async ({ page, request }) => 
         await expect(page).toHaveURL("http://localhost:5174/applications");
 
         await expect(page.getByRole("heading", { name: "Junior Developer — Updated", exact: true })).toHaveCount(0);
-
     } finally {
         await deleteTestAccount(request, account);
-
     }
-})
+});

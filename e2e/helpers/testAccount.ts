@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+
 import type { APIRequestContext } from "@playwright/test";
 
 export const createTestAccount = async (request: APIRequestContext) => {

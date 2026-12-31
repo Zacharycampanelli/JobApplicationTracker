@@ -9,10 +9,11 @@ type CancelModalProps = {
     newLocation?: string;
     onConfirm?: () => void;
 
-}
+};
 
-const CancelModal = ({isOpen, onClose, newLocation, onConfirm }: CancelModalProps) => {
+const CancelModal = ({ isOpen, onClose, newLocation, onConfirm }: CancelModalProps) => {
     const navigate = useNavigate();
+
   return (
     <Modal
         title="Discard changes?"
@@ -28,6 +29,7 @@ const CancelModal = ({isOpen, onClose, newLocation, onConfirm }: CancelModalProp
             variant="danger"
               onClick={() => {
                 onClose();
+
                 if (newLocation) {
                   navigate(newLocation);
                 }
@@ -45,7 +47,7 @@ const CancelModal = ({isOpen, onClose, newLocation, onConfirm }: CancelModalProp
           Are you sure you want to discard your changes?
         </p>
       </Modal>
-  )
-}
+  );
+};
 
-export default CancelModal
+export default CancelModal;

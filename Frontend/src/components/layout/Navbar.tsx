@@ -42,6 +42,7 @@ const desktopBaseLinkClasses =
 
 const Navbar = () => {
   const { logout } = useAuthContext();
+
   return (
     <>
       {/* Mobile Bottom Navbar */}

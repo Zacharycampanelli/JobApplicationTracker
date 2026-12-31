@@ -51,6 +51,7 @@ const ApplicationsToolbar = ({
     setMode(newMode);
     localStorage.setItem("applications-view", newMode);
   };
+
   return (
     <div
       className="flex flex-col gap-3 md:items-center md:justify-between xl:flex-row"

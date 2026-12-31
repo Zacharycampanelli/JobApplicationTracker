@@ -38,20 +38,27 @@ const ResumeManager = ({
 
   const handleUpload = async (file: File) => {
     if (isUploading) return;
+
     const allowedExtensions = [".pdf", ".doc", ".docx"];
     const fileName = file.name.toLowerCase();
     const isAllowed = allowedExtensions.some((type) => fileName.endsWith(type));
+
     if (!isAllowed) {
       toast.error("Please upload a PDF, DOC, or DOCX file.");
+
       return;
     }
 
     const maxFileSize = 5 * 1024 * 1024;
+
     if (file.size > maxFileSize) {
       toast.error("Please choose a file no larger than 5 MB.");
+
       return;
     }
+
     setIsUploading(true);
+
     try {
       const formData = new FormData();
       formData.append("resume", file);
@@ -69,9 +76,11 @@ const ResumeManager = ({
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = event.target.files?.[0];
+
     if (!file) {
       return;
     }
+
     await handleUpload(file);
   };
 
@@ -80,7 +89,9 @@ const ResumeManager = ({
     setIsDragging(false);
 
     const droppedFile = event.dataTransfer.files?.[0];
+
     if (!droppedFile) return;
+
     await handleUpload(droppedFile);
   };
 

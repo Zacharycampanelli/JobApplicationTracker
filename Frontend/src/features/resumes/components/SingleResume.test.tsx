@@ -1,13 +1,13 @@
-import { MemoryRouter } from "react-router";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router";
 import { toast } from "sonner";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { ApiError } from "../../../api/api";
+import type { Resume } from "../../../types/types";
 import { downloadResume } from "../resumeApi";
 import SingleResume from "./SingleResume";
-import type { Resume } from "../../../types/types";
 
 vi.mock("../resumeApi", () => ({
   downloadResume: vi.fn(),
@@ -58,7 +58,7 @@ describe("SingleResume downloads", () => {
         <SingleResume resume={resume} selected={false} />
       </MemoryRouter>
     );
-    
+
     await user.click(
       screen.getByRole("button", { name: "Download test-resume.pdf" })
     );
@@ -67,7 +67,7 @@ describe("SingleResume downloads", () => {
       "Your session has expired. Please sign in again."
     );
   });
- 
+
   test("shows a friendly message when the resume is missing", async () => {
     const user = userEvent.setup();
 
@@ -87,7 +87,7 @@ describe("SingleResume downloads", () => {
       "This resume is no longer available. Refresh the page and try again."
     );
   });
- 
+
   test("shows a friendly message when the download request fails", async () => {
     const user = userEvent.setup();
 

@@ -50,8 +50,8 @@ export const getDailyInsight = () => {
     Date.UTC(
       today.getFullYear(),
       today.getMonth(),
-      today.getDate(),
-    ) / MILLISECONDS_PER_DAY,
+      today.getDate()
+    ) / MILLISECONDS_PER_DAY
   );
 
   const insightIndex = localDayNumber % dailyInsights.length;

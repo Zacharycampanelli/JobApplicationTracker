@@ -9,7 +9,7 @@ import { deleteResume, downloadResume, getResumes, uploadResume } from "./resume
 
 vi.mock("fs/promises", () => ({
     unlink: vi.fn(),
-}))
+}));
 
 vi.mock("../lib/prisma", () => ({
     prisma: {
@@ -19,8 +19,8 @@ vi.mock("../lib/prisma", () => ({
             findFirst: vi.fn(),
             findMany: vi.fn(),
         },
-    }
-}))
+    },
+}));
 
 afterEach(() => {
     vi.resetAllMocks();
@@ -32,7 +32,7 @@ it("removes the uploaded file when the database save fails", async () => {
         file: {
             path: "/fake/uploads/resume.pdf",
             originalname: "resume.pdf",
-            mimetype: "application/pdf"
+            mimetype: "application/pdf",
         },
     } as AuthRequest;
 
@@ -52,19 +52,19 @@ it("removes the uploaded file when the database save fails", async () => {
     expect(unlink).toHaveBeenCalledWith(req.file!.path);
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({
-        message: "Failed to upload resume"
-    })
-})
+        message: "Failed to upload resume",
+    });
+});
 
 it("does not delete a resume outside the signed-in user's ownership", async () => {
     const req = {
         user: { userId: 1, sessionVersion: 0 },
-        params: { id: "42" }
+        params: { id: "42" },
     } as unknown as AuthRequest;
 
     const res = {
         status: vi.fn().mockReturnThis(),
-        json: vi.fn()
+        json: vi.fn(),
     } as unknown as Response;
 
     vi.mocked(prisma.resume.findFirst).mockResolvedValue(null);
@@ -73,16 +73,15 @@ it("does not delete a resume outside the signed-in user's ownership", async () =
 
     expect(prisma.resume.findFirst).toHaveBeenCalledWith({ where: { id: 42, userId: 1 } });
     expect(res.status).toHaveBeenCalledWith(404);
-    expect(res.json).toHaveBeenCalledWith({ message: "Resume not found" })
+    expect(res.json).toHaveBeenCalledWith({ message: "Resume not found" });
     expect(unlink).not.toHaveBeenCalled();
-    expect(prisma.resume.delete).not.toHaveBeenCalled()
-
-})
+    expect(prisma.resume.delete).not.toHaveBeenCalled();
+});
 
 it("does not download a resume outside the signed-in user's ownership", async () => {
     const req = {
         user: { userId: 1, sessionVersion: 0 },
-        params: { id: "42" }
+        params: { id: "42" },
     } as unknown as AuthRequest;
 
     const res = {
@@ -98,14 +97,14 @@ it("does not download a resume outside the signed-in user's ownership", async ()
 
     expect(prisma.resume.findFirst).toHaveBeenCalledWith({ where: { id: 42, userId: 1 } });
     expect(res.status).toHaveBeenCalledWith(404);
-    expect(res.json).toHaveBeenCalledWith({ message: "Resume not found" })
-    expect(res.download).not.toHaveBeenCalled()
-})
+    expect(res.json).toHaveBeenCalledWith({ message: "Resume not found" });
+    expect(res.download).not.toHaveBeenCalled();
+});
 
 it("downloads an owned resume using its original filename", async () => {
      const req = {
         user: { userId: 1, sessionVersion: 0 },
-        params: { id: "42" }
+        params: { id: "42" },
     } as unknown as AuthRequest;
 
     const res = {
@@ -121,18 +120,18 @@ it("downloads an owned resume using its original filename", async () => {
         fileUrl: "/fake/uploads/resume.pdf",
         name: "My Resume.pdf",
         mimeType: "application/pdf",
-        createdAt: new Date("2026-01-01T00:00:00.000Z")
-    }) 
+        createdAt: new Date("2026-01-01T00:00:00.000Z"),
+    });
 
     await downloadResume(req, res);
 
     expect(res.download).toHaveBeenCalledWith("/fake/uploads/resume.pdf", "My Resume.pdf", expect.any(Function));
-})
+});
 
 it("returns 404 when the resume file is missing", async () => {
     const req = {
         user: { userId: 1, sessionVersion: 0 },
-        params: { id: "42" }
+        params: { id: "42" },
     } as unknown as AuthRequest;
 
     const res = {
@@ -141,7 +140,7 @@ it("returns 404 when the resume file is missing", async () => {
         download: vi.fn((_path, _name, callback) => {
             callback(Object.assign(new Error("File not found"), {
                 code: "ENOENT",
-            }))
+            }));
         }),
 
     } as unknown as Response;
@@ -152,18 +151,18 @@ it("returns 404 when the resume file is missing", async () => {
         fileUrl: "/fake/uploads/resume.pdf",
         name: "My Resume.pdf",
         mimeType: "application/pdf",
-        createdAt: new Date("2026-01-01T00:00:00.000Z")
-    }) 
+        createdAt: new Date("2026-01-01T00:00:00.000Z"),
+    });
 
     await downloadResume(req, res);
 
     expect(res.status).toHaveBeenCalledWith(404);
-    expect(res.json).toHaveBeenCalledWith({ message: "Resume file not found" })
-})
+    expect(res.json).toHaveBeenCalledWith({ message: "Resume file not found" });
+});
 
 it("limits the resume list to the signed-in user", async () => {
     const req = {
-        user: { userId: 1, sessionVersion: 0 }
+        user: { userId: 1, sessionVersion: 0 },
     } as AuthRequest;
 
     const res = {
@@ -176,4 +175,4 @@ it("limits the resume list to the signed-in user", async () => {
 
     expect(prisma.resume.findMany).toHaveBeenCalledWith({ where: { userId: 1 } });
     expect(res.json).toHaveBeenCalledWith([]);
-})
+});

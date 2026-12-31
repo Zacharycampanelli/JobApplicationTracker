@@ -14,7 +14,7 @@ export const ApplicationVelocityChart = ({
   data,
   className
 }: ApplicationVelocityChartProps) => {
-  const textColor = useChartTextColor()
+  const textColor = useChartTextColor();
 
   const hasVelocityData = data.some((item) => item.value > 0);
 

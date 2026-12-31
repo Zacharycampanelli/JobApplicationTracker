@@ -37,6 +37,6 @@ export function useSearch<T>({ items, searchKeys }: UseSearchProps<T>) {
   return {
     searchQuery,
     setSearchQuery,
-    filteredItems,
+    filteredItems
   };
 }

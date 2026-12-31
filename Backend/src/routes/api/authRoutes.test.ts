@@ -9,8 +9,8 @@ import { generateToken } from "../../utils/generateToken";
 import { comparePassword, hashPassword } from "../../utils/hash";
 
 beforeEach(() => {
-  vi.stubEnv("FRONTEND_URL", "http://localhost:5173")
-})
+  vi.stubEnv("FRONTEND_URL", "http://localhost:5173");
+});
 
 afterEach(() => {
   vi.resetAllMocks();
@@ -275,7 +275,7 @@ describe("GET /api/auth/me", () => {
       throw new jwt.JsonWebTokenError("jwt malformed");
     });
     const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => { });
-    const response = await request(app).get("/api/auth/me").set("Cookie", "authToken=invalid-token")
+    const response = await request(app).get("/api/auth/me").set("Cookie", "authToken=invalid-token");
 
     expect(response.status).toBe(401);
     expect(response.body).toEqual({ error: "Not authorized, token failed" });
@@ -404,57 +404,57 @@ describe("POST /api/auth/forgot-password", () => {
     try {
       vi.mocked(prisma.user.findUnique).mockResolvedValue({
         id: 1,
-        email: "user1@example.com"
+        email: "user1@example.com",
       } as never);
 
       const response = await request(app)
         .post("/api/auth/forgot-password")
         .set("Origin", "http://localhost:5173")
-        .send({ email: "user1@example.com" })
+        .send({ email: "user1@example.com" });
 
       expect(response.status).toBe(200);
       expect(prisma.passwordResetToken.deleteMany).toHaveBeenCalledWith({
         where: {
-          expiresAt: { lt: now }
-        }
-      })
-      expect(prisma.passwordResetToken.create).toHaveBeenCalledTimes(1)
+          expiresAt: { lt: now },
+        },
+      });
+      expect(prisma.passwordResetToken.create).toHaveBeenCalledTimes(1);
     } finally {
       vi.useRealTimers();
     }
-  })
+  });
 
   it("allows a retry after the reset email fails", async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValue({
       id: 1,
       email: "user1@example.com",
-    } as never)
+    } as never);
 
     vi.mocked(sendPasswordResetEmail).mockRejectedValueOnce(
-      new Error("Email provider unavailable")
+      new Error("Email provider unavailable"),
     );
 
     const response = await request(app)
       .post("/api/auth/forgot-password")
       .set("Origin", "http://localhost:5173")
-      .send({ email: "user1@example.com" })
+      .send({ email: "user1@example.com" });
 
     expect(sendPasswordResetEmail).toHaveBeenCalledTimes(1);
     expect(response.status).toBe(500);
-    expect(response.body).toEqual({ error: "Failed to request password reset" })
+    expect(response.body).toEqual({ error: "Failed to request password reset" });
 
-    vi.mocked(sendPasswordResetEmail).mockResolvedValueOnce({})
+    vi.mocked(sendPasswordResetEmail).mockResolvedValueOnce({});
     const retryResponse = await request(app)
       .post("/api/auth/forgot-password")
       .set("Origin", "http://localhost:5173")
-      .send({ email: "user1@example.com" })
+      .send({ email: "user1@example.com" });
 
-    expect(sendPasswordResetEmail).toHaveBeenCalledTimes(2)
-    expect(retryResponse.status).toBe(200)
+    expect(sendPasswordResetEmail).toHaveBeenCalledTimes(2);
+    expect(retryResponse.status).toBe(200);
     expect(retryResponse.body).toEqual({
       message: "If an account exists for that email, a reset link has been sent.",
-    })
-  })
+    });
+  });
 });
 
 describe("PATCH /api/auth/change-password", () => {
@@ -466,16 +466,16 @@ describe("PATCH /api/auth/change-password", () => {
       newPassword: "new-password-12345!",
     };
 
-    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({ sessionVersion: 0 } as never).mockResolvedValueOnce({ id: 1, password: "stored-password-hash" } as never)
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({ sessionVersion: 0 } as never).mockResolvedValueOnce({ id: 1, password: "stored-password-hash" } as never);
 
-    vi.mocked(comparePassword).mockResolvedValue(false)
+    vi.mocked(comparePassword).mockResolvedValue(false);
 
     const response = await request(app).patch("/api/auth/change-password").set("Origin", "http://localhost:5173").set("Cookie", "authToken=token-123").send(body);
 
     expect(response.status).toBe(401);
     expect(response.body).toEqual({ error: "Invalid credentials" });
     expect(prisma.$transaction).not.toHaveBeenCalled();
-    expect(comparePassword).toHaveBeenCalledWith(body.oldPassword, "stored-password-hash")
+    expect(comparePassword).toHaveBeenCalledWith(body.oldPassword, "stored-password-hash");
   });
 
   it("updates the password and invalidates existing sessions", async () => {
@@ -486,7 +486,7 @@ describe("PATCH /api/auth/change-password", () => {
       newPassword: "new-password-12345!",
     };
 
-    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({ sessionVersion: 0 } as never).mockResolvedValueOnce({ id: 1, password: "stored-password-hash" } as never)
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({ sessionVersion: 0 } as never).mockResolvedValueOnce({ id: 1, password: "stored-password-hash" } as never);
 
     vi.mocked(comparePassword).mockResolvedValue(true);
     vi.mocked(hashPassword).mockResolvedValue("new-password-hash!");
@@ -501,16 +501,16 @@ describe("PATCH /api/auth/change-password", () => {
       where: { id: 1 },
       data: {
         password: "new-password-hash!",
-        sessionVersion: { increment: 1 }
-      }
-    })
+        sessionVersion: { increment: 1 },
+      },
+    });
     expect(prisma.passwordResetToken.deleteMany).toHaveBeenCalledWith({
       where: {
-        userId: 1
-      }
-    })
+        userId: 1,
+      },
+    });
 
-    expect(prisma.$transaction).toHaveBeenCalledTimes(1)
+    expect(prisma.$transaction).toHaveBeenCalledTimes(1);
   });
 });
 

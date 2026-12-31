@@ -97,24 +97,26 @@ export const deleteResume = async (req: AuthRequest, res: Response) => {
         console.error("Failed to delete resume file:", error);
       }
     }
+
     res.json(resume);
   } catch (error) {
     if (error instanceof Error && error.message.includes("does not exist")) {
       return res.status(404).json({ message: "Resume not found" });
     }
+
     res.status(500).json({ message: "Failed to delete resume" });
   }
 };
 
 export const previewResume = async (req: AuthRequest, res: Response) => {
   try {
-    if(!req.user?.userId) {
+    if (!req.user?.userId) {
       return res.status(401).json({ message: "Unauthorized" });
     }
 
     const id = Number(req.params.id);
 
-    if(!Number.isInteger(id) || id <= 0) {
+    if (!Number.isInteger(id) || id <= 0) {
       return res.status(400).json({ message: "Invalid ID" });
     }
 
@@ -125,48 +127,48 @@ export const previewResume = async (req: AuthRequest, res: Response) => {
       },
     });
 
-    if(!resume) {
+    if (!resume) {
       return res.status(404).json({ message: "Resume not found" });
     }
 
-   if(resume.mimeType !== "application/pdf") {
+   if (resume.mimeType !== "application/pdf") {
     return res.status(415).json({
-      message: "Preview is only available for PDF files"
+      message: "Preview is only available for PDF files",
     });
    }
 
    res.setHeader("Content-Type", "application/pdf");
    res.setHeader("Content-Disposition", "inline");
-   
-   res.sendFile(path.resolve(resume.fileUrl), (error) => {
-    if(!error) return;
-    if(res.headersSent) return;
 
-    if("code" in error && error.code === "ENOENT") {
+   res.sendFile(path.resolve(resume.fileUrl), (error) => {
+    if (!error) return;
+
+    if (res.headersSent) return;
+
+    if ("code" in error && error.code === "ENOENT") {
       return res.status(404).json({
-        message: "Resume file not found"
-      })
+        message: "Resume file not found",
+      });
     }
 
     console.error("Failed to send resume preview:", error);
     res.status(500).json({ message: "Failed to preview resume" });
    });
-
   } catch (error) {
     console.error("Failed to preview resume:", error);
     res.status(500).json({ message: "Failed to preview resume" });
   }
-}
+};
 
 export const downloadResume = async (req: AuthRequest, res: Response) => {
   try {
-    if(!req.user?.userId) {
+    if (!req.user?.userId) {
       return res.status(401).json({ message: "Unauthorized" });
     }
 
     const id = Number(req.params.id);
 
-    if(!Number.isInteger(id) || id <= 0) {
+    if (!Number.isInteger(id) || id <= 0) {
       return res.status(400).json({ message: "Invalid ID" });
     }
 
@@ -177,24 +179,24 @@ export const downloadResume = async (req: AuthRequest, res: Response) => {
       },
     });
 
-    if(!resume) {
+    if (!resume) {
       return res.status(404).json({ message: "Resume not found" });
     }
 
     res.download(resume.fileUrl, resume.name, (error) => {
-      if(!error) return;
+      if (!error) return;
 
-      if(res.headersSent) return;
+      if (res.headersSent) return;
 
-      if("code" in error && error.code === "ENOENT") {
+      if ("code" in error && error.code === "ENOENT") {
         return res.status(404).json({ message: "Resume file not found" });
       }
 
       console.error("Failed to send resume file:", error);
-      res.status(500).json({ message: "Failed to download resume"})
+      res.status(500).json({ message: "Failed to download resume" });
     });
   } catch (error) {
     console.error("Failed to download resume:", error);
     res.status(500).json({ message: "Failed to download resume" });
   }
-}
+};

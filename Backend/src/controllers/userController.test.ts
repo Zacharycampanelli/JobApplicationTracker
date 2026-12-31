@@ -1,5 +1,5 @@
 import { unlink } from "node:fs/promises";
-import path from "node:path"
+import path from "node:path";
 
 import type { Response } from "express";
 import { afterEach, expect, it, vi } from "vitest";
@@ -68,7 +68,7 @@ it("keeps the saved avatar when the user lookup fails", async () => {
     json: vi.fn(),
   } as unknown as Response;
 
-  vi.mocked(prisma.userProfile.upsert).mockResolvedValue({} as Awaited<ReturnType<typeof prisma.userProfile.upsert>>)
+  vi.mocked(prisma.userProfile.upsert).mockResolvedValue({} as Awaited<ReturnType<typeof prisma.userProfile.upsert>>);
   vi.mocked(prisma.user.findUnique).mockRejectedValue(new Error("User lookup failed"));
   vi.mocked(prisma.userProfile.findUnique).mockResolvedValue(null);
 
@@ -114,6 +114,6 @@ it("deletes the old avatar when a new one is uploaded", async () => {
   );
 
   expect(unlink).toHaveBeenCalledExactlyOnceWith(path.join(process.cwd(), "uploads", "avatars", "old.png"));
-  expect(res.json).toHaveBeenCalled()
-  expect(res.status).not.toHaveBeenCalledWith(500)
+  expect(res.json).toHaveBeenCalled();
+  expect(res.status).not.toHaveBeenCalledWith(500);
 });

@@ -15,7 +15,7 @@ export const uploadProfileImage = (formData: FormData) => {
   });
 };
 
-export const updateUserPreferences = (data: UpdatePreferencesValues ) => {
+export const updateUserPreferences = (data: UpdatePreferencesValues) => {
   return api("api/users/me/preferences", {
     method: "PATCH",
     body: JSON.stringify(data)
@@ -27,7 +27,7 @@ export const changePassword = (data: UpdatePasswordValues) => {
     method: "PATCH",
     body: JSON.stringify(data)
   });
-}
+};
 
 export const getPublicProfile = (id: number) => {
   return api(`api/public/profiles/${id}`);

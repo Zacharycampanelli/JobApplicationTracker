@@ -6,8 +6,8 @@ import { twMerge } from "tailwind-merge";
 import { ApiError } from "../../../api/api";
 import DownloadIcon from "../../../assets/images/download.svg?react";
 import PreviewIcon from "../../../assets/images/preview.svg?react";
-import SelectInput from "../../../assets/images/selectInput.svg?react";
 import SelectedInput from "../../../assets/images/selectedInput.svg?react";
+import SelectInput from "../../../assets/images/selectInput.svg?react";
 import LoadingState from "../../../components/shared/LoadingState";
 import Button from "../../../components/ui/Button";
 import Card from "../../../components/ui/Card";
@@ -48,6 +48,7 @@ const SingleResume = ({
 
   const handleDelete = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
+
     try {
       await deleteResume(resume.id);
       toast.success("Resume deleted!");
@@ -61,10 +62,13 @@ const SingleResume = ({
 
   const handleDownload = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
+
     if (isDownloadLoading) {
       return;
     }
+
     setIsDownloadLoading(true);
+
     try {
       const blob = await downloadResume(resume.id);
       const url = URL.createObjectURL(blob);

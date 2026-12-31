@@ -1,7 +1,7 @@
 type LoadingStateProps = {
     message?: string;
     compact?: boolean;
-}
+};
 
 const LoadingState = ({ message = "Loading...", compact = false }: LoadingStateProps) => {
   return (
@@ -13,7 +13,7 @@ const LoadingState = ({ message = "Loading...", compact = false }: LoadingStateP
             {message}
         </p>
     </div>
-  )
-}
+  );
+};
 
-export default LoadingState
+export default LoadingState;

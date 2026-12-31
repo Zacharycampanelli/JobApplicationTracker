@@ -111,7 +111,7 @@ export const uploadAvatar = async (req: AuthRequest, res: Response) => {
   try {
     const existingProfile = await prisma.userProfile.findUnique({
       where: { userId },
-      select: { avatarUrl: true }
+      select: { avatarUrl: true },
     });
 
     await prisma.userProfile.upsert({
@@ -123,7 +123,7 @@ export const uploadAvatar = async (req: AuthRequest, res: Response) => {
     avatarSaved = true;
 
     if (existingProfile?.avatarUrl) {
-      const oldAvatarPath = path.join(process.cwd(), "uploads", "avatars", path.basename(existingProfile.avatarUrl))
+      const oldAvatarPath = path.join(process.cwd(), "uploads", "avatars", path.basename(existingProfile.avatarUrl));
 
       try {
         await unlink(oldAvatarPath);
@@ -231,14 +231,13 @@ export const updateDefaultResume = async (req: AuthRequest, res: Response) => {
       const resume = await prisma.resume.findFirst({
         where: {
           id: resumeId,
-          userId
-        }
-      })
+          userId,
+        },
+      });
 
       if (!resume) {
         return res.status(404).json({ error: "Resume not found" });
       }
-
     };
 
     const updatedPreferences = await prisma.userPreferences.upsert({
@@ -250,14 +249,14 @@ export const updateDefaultResume = async (req: AuthRequest, res: Response) => {
         userId,
         defaultResumeId: resumeId,
       },
-    })
+    });
 
-    return res.json(updatedPreferences)
+    return res.json(updatedPreferences);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Failed to update default resume" });
   }
-}
+};
 
 export const deleteAccount = async (req: AuthRequest, res: Response) => {
   const userId = req.user?.userId;
@@ -299,7 +298,7 @@ export const deleteAccount = async (req: AuthRequest, res: Response) => {
     }
 
     const resumePaths = user.resumes.map((resume) => resume.fileUrl);
-    const avatarUrl = user.profile?.avatarUrl
+    const avatarUrl = user.profile?.avatarUrl;
 
     const avatarPath = avatarUrl ? path.join(process.cwd(), "uploads", "avatars", path.basename(avatarUrl),) : null;
 
@@ -315,25 +314,25 @@ export const deleteAccount = async (req: AuthRequest, res: Response) => {
       for (const filePath of filePaths) {
         const task = await tx.fileDeletionTask.create({
           data: {
-            filePath
-          }
-        })
+            filePath,
+          },
+        });
 
-        tasks.push(task)
+        tasks.push(task);
       }
 
       await tx.user.delete({
-        where: { id: userId }
-      })
+        where: { id: userId },
+      });
 
       return tasks;
-    })
+    });
 
     let cleanupPending = false;
 
     for (const task of cleanupTasks) {
       try {
-        await processFileDeletionTask(task)
+        await processFileDeletionTask(task);
       } catch (error) {
         cleanupPending = true;
         console.error(`File cleanup task ${task.id} failed:`, error);
@@ -343,8 +342,8 @@ export const deleteAccount = async (req: AuthRequest, res: Response) => {
     res.clearCookie(AUTH_COOKIE_NAME, getAuthCookieOptions());
 
     return res.status(200).json({
-      message: cleanupPending ? "Account deleted. Some file cleanup is pending." : "Account deleted successfully", cleanupPending
-    })
+      message: cleanupPending ? "Account deleted. Some file cleanup is pending." : "Account deleted successfully", cleanupPending,
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Failed to delete account" });

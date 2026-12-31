@@ -19,9 +19,9 @@ const VerticalBarChart = ({
       <Bar aria-label={ariaLabel} data={data} options={{
         responsive: true,
         maintainAspectRatio: false,
-        ...options}} />
+        ...options      }} />
     </div>
   );
-}
+};
 
 export default VerticalBarChart;

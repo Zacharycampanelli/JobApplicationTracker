@@ -11,7 +11,7 @@ const ThemeSync = () => {
         const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
 
         const applyTheme = () => {
-            const isDark = 
+            const isDark =
                 themePreference === "dark" ||
                 (themePreference === "system" && systemTheme.matches);
 
@@ -28,8 +28,8 @@ const ThemeSync = () => {
             systemTheme.removeEventListener("change", applyTheme);
         };
     }, [themePreference]);
-    
+
     return null;
 };
 
-export default ThemeSync
+export default ThemeSync;
